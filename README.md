@@ -40,13 +40,13 @@ The "Book a demo" form posts to `/api/lead`, which delivers each lead to **every
 2. **Webhook**: set `LEAD_WEBHOOK_URL` to a HighLevel inbound webhook, Zapier, Make, n8n or Slack URL.
 3. **Email**: set `RESEND_API_KEY` and `LEAD_NOTIFY_EMAIL` (optional `LEAD_FROM_EMAIL`).
 
-### Lead inbox
-
-Open `/admin` on the live site and sign in with the `ADMIN_PASSWORD` environment variable. To change the password, edit that variable in Vercel → Project → Settings → Environment Variables and redeploy; changing it signs everyone out.
-
 If no destination is configured, the form tells the visitor to contact you by email or WhatsApp instead, so leads are never silently lost.
 
 Spam protection: a hidden honeypot field plus a minimum time on page.
+
+### Lead inbox
+
+Open `/admin` on the live site and sign in with the `ADMIN_PASSWORD` environment variable. It lists every lead saved in Vercel Blob, with search, CSV export and delete. To change the password, edit that variable in Vercel → Project → Settings → Environment Variables and redeploy; changing it signs everyone out.
 
 ## Local development
 
