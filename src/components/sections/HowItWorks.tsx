@@ -5,9 +5,11 @@ import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react"
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { steps } from "@/data/home";
+import { useContent } from "@/components/content/ContentProvider";
 import { cn } from "@/lib/utils";
 
-export function HowItWorks({ title = "Your first 14 days" }: { title?: string }) {
+export function HowItWorks({ title }: { title?: string }) {
+  const { trial } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
@@ -20,8 +22,8 @@ export function HowItWorks({ title = "Your first 14 days" }: { title?: string })
     <section className="bg-white py-20 sm:py-28">
       <Container>
         <SectionHeading
-          title={title}
-          subtitle="The trial runs on your real phones and leads, set up by two engineers, so by day 14 you're looking at your own results."
+          title={title ?? `Your first ${trial.days} days`}
+          subtitle={`The trial runs on your real phones and leads, set up by ${trial.engineers} engineers, so by day ${trial.days} you're looking at your own results.`}
         />
 
         <div ref={ref} className="relative mt-14">
@@ -57,7 +59,7 @@ export function HowItWorks({ title = "Your first 14 days" }: { title?: string })
                         on ? "text-brand-700" : "text-slate-400",
                       )}
                     >
-                      {s.when}
+                      {s.when.replace("14", String(trial.days))}
                     </p>
                     <h3 className="mt-1 text-xl font-bold">{s.title}</h3>
                     <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-slate-600 lg:mx-auto">{s.body}</p>

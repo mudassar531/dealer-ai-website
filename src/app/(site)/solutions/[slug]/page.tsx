@@ -10,7 +10,8 @@ import { Tilt } from "@/components/ui/Tilt";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { primaryCta } from "@/config/site";
+import { getContent } from "@/lib/content";
+import { ctaLabels } from "@/lib/content-schema";
 import { getSolution, solutions } from "@/data/solutions";
 
 export function generateStaticParams() {
@@ -33,6 +34,8 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
   const s = getSolution(slug);
   if (!s) notFound();
 
+  const content = await getContent();
+  const primaryCta = ctaLabels(content);
   const others = solutions.filter((x) => x.slug !== s.slug);
   const demoHref = s.mockup === "chat" ? "/demo#chat" : "/demo#voice";
 
@@ -118,7 +121,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       {/* Setup steps */}
       <section className="bg-white py-20 sm:py-28">
         <Container>
-          <SectionHeading title="How your engineers set it up" subtitle="Part of your 14-day free trial, done with you one-on-one." />
+          <SectionHeading title="How your engineers set it up" subtitle={`Part of your ${content.trial.days}-day free trial, done with you one-on-one.`} />
           <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {s.steps.map((st, i) => (
               <li key={st.title} className="border-t-2 border-navy-900/10 pt-6">

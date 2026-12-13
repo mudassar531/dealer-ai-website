@@ -6,11 +6,15 @@ import { Check } from "lucide-react";
 import { engineers, trialEquipment } from "@/data/trial";
 import { LogoMark } from "@/components/layout/Logo";
 import { ButtonLink } from "@/components/ui/Button";
-import { primaryCta, trial } from "@/config/site";
+import { useContent } from "@/components/content/ContentProvider";
+import { ctaLabels } from "@/lib/content-schema";
 import { cn } from "@/lib/utils";
 
 /** A dealership window sticker, repurposed as the trial offer. */
 export function TrialSticker({ className }: { className?: string }) {
+  const content = useContent();
+  const { trial } = content;
+  const primaryCta = ctaLabels(content);
   return (
     <div
       className={cn(
@@ -36,6 +40,11 @@ export function TrialSticker({ className }: { className?: string }) {
           <StickerRow
             label="After the trial"
             value={
+              content.pricing.showPrices ? (
+                <a href="/pricing" className="text-brand-700 underline underline-offset-2">
+                  See plans
+                </a>
+              ) : (
               <motion.span
                 initial={{ opacity: 0, scale: 2, rotate: -16 }}
                 whileInView={{ opacity: 1, scale: 1, rotate: -5 }}
@@ -46,6 +55,7 @@ export function TrialSticker({ className }: { className?: string }) {
               >
                 Coming soon
               </motion.span>
+              )
             }
           />
         </dl>

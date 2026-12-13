@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
+import { useContent } from "@/components/content/ContentProvider";
+import { fill } from "@/lib/content-schema";
 
 export function Faq({
   items,
@@ -15,12 +17,14 @@ export function Faq({
   title?: string;
   className?: string;
 }) {
+  const content = useContent();
+  const filled = items.map((f) => ({ q: fill(f.q, content), a: fill(f.a, content) }));
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((f) => ({
+    mainEntity: filled.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -34,7 +38,7 @@ export function Faq({
           <SectionHeading align="left" title={title} />
         </div>
         <div className="border-t-2 border-navy-900 lg:col-span-8">
-          {items.map((f, i) => {
+          {filled.map((f, i) => {
             const isOpen = open === i;
             const panelId = `${baseId}-panel-${i}`;
             return (

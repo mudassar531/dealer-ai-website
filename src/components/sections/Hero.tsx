@@ -6,12 +6,17 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { NightShift } from "@/components/hero/NightShift";
 import { Tilt } from "@/components/ui/Tilt";
-import { primaryCta, trial } from "@/config/site";
+import { LiveStrip } from "@/components/hero/LiveStrip";
+import { CountUp } from "@/components/ui/CountUp";
+import { useContent } from "@/components/content/ContentProvider";
+import { ctaLabels, fill } from "@/lib/content-schema";
 
-const headline = ["Your store closes at 8.", "Your customers don't."];
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
 export function Hero() {
+  const content = useContent();
+  const primaryCta = ctaLabels(content);
+  const headline = [content.hero.line1, content.hero.line2].filter(Boolean);
   return (
     <section className="relative overflow-hidden bg-navy-900 text-white">
       <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -42,14 +47,21 @@ export function Hero() {
           </h1>
 
           <motion.div
+            className="mt-6 lg:hidden"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.35, ease }}
+          >
+            <LiveStrip />
+          </motion.div>
+
+          <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45, ease }}
           >
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-              RooftopIQ answers every sales and service call, replies to every lead in seconds and books the
-              appointment into your CRM, all night and all weekend. Try it free for {trial.days} days with{" "}
-              {trial.engineers} engineers who set it up with you.
+              {fill(content.hero.subhead, content)}
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -62,14 +74,12 @@ export function Hero() {
             </div>
 
             <dl className="mt-10 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/10 pt-6">
-              {[
-                ["5 years", "in the automotive industry"],
-                ["10 years", "of software development worldwide"],
-                ["Meta + Google", "ads run and sold, hands-on"],
-              ].map(([v, k]) => (
+              {content.credentials.map(({ value: v, label: k }) => (
                 <div key={k} className="pop-sm">
                   <dt className="sr-only">{k}</dt>
-                  <dd className="font-display text-xl font-bold text-brand-400">{v}</dd>
+                  <dd className="font-display text-xl font-bold text-brand-400">
+                    <CountUp text={v} />
+                  </dd>
                   <dd className="text-[13px] text-slate-400">{k}</dd>
                 </div>
               ))}

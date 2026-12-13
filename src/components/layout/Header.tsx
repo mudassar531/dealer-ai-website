@@ -8,7 +8,8 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, WhatsAppIcon } from "@/components/ui/Icon";
-import { primaryCta, whatsappUrl } from "@/config/site";
+import { useContent } from "@/components/content/ContentProvider";
+import { ctaLabels, whatsappLink } from "@/lib/content-schema";
 import { solutions } from "@/data/solutions";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,9 @@ const links = [
 ];
 
 export function Header() {
+  const content = useContent();
+  const whatsappUrl = whatsappLink(content);
+  const primaryCta = ctaLabels(content);
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);

@@ -6,11 +6,13 @@ import { Check, Plug } from "lucide-react";
 import { LogoMark } from "@/components/layout/Logo";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { stack } from "@/data/home";
+import { useContent } from "@/components/content/ContentProvider";
 import { cn } from "@/lib/utils";
 
 const STEP_MS = 380;
 
 export function ReplaceStack() {
+  const { trial } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.15 });
   const [done, setDone] = useState(0); // rows already "handled"
@@ -117,7 +119,7 @@ export function ReplaceStack() {
                 {remaining === 1 ? "tool" : "tools"} left to juggle
               </p>
               <p className="mt-1 text-[15px] text-slate-300">
-                {toolCount} separate products across {builtIn.length} jobs, handled by one platform and two engineers who set it
+                {toolCount} separate products across {builtIn.length} jobs, handled by one platform and {trial.engineers} engineers who set it
                 up with you.
               </p>
             </div>

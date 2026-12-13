@@ -5,15 +5,23 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Section";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { site, whatsappUrl } from "@/config/site";
+import { getContent } from "@/lib/content";
+import { whatsappLink } from "@/lib/content-schema";
 
-export const metadata: Metadata = {
-  title: "Start Your 14-Day Free Trial",
-  description: "Start a free 14-day RooftopIQ trial with two dedicated engineers for your dealership.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { trial } = await getContent();
+  return {
+    title: `Start Your ${trial.days}-Day Free Trial`,
+    description: `Start a free ${trial.days}-day RooftopIQ trial with ${trial.engineers} dedicated engineers for your dealership.`,
+    alternates: { canonical: "/contact" },
+  };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const content = await getContent();
+  const { trial } = content;
+  const site = { whatsappDisplay: content.contact.whatsappDisplay, contactEmail: content.contact.email, bookingUrl: content.contact.bookingUrl, location: content.contact.location };
+  const whatsappUrl = whatsappLink(content);
   const channels = [
     whatsappUrl && {
       icon: <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />,
@@ -41,8 +49,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        title="Start your 14-day free trial"
-        subtitle="Tell us about your store. An engineer will call you within one business day to book your kickoff, and two engineers set everything up with you."
+        title={`Start your ${trial.days}-day free trial`}
+        subtitle={`Tell us about your store. An engineer will call you within one business day to book your kickoff, and ${trial.engineers} engineers set everything up with you.`}
       />
       <section className="bg-paper py-16 sm:py-24">
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -83,8 +91,8 @@ export default function ContactPage() {
                 {[
                   "An engineer calls you within one business day to book the kickoff.",
                   "We mystery-shop your phones, website and chat before that call.",
-                  "Your two engineers connect your phones, CRM and inventory and train the AI.",
-                  "After 14 days you see your own results and decide what's next.",
+                  `Your ${trial.engineers} engineers connect your phones, CRM and inventory and train the AI.`,
+                  `After ${trial.days} days you see your own results and decide what's next.`,
                 ].map((step, i) => (
                   <li key={step} className="flex gap-3">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-navy-950">

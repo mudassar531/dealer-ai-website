@@ -2,8 +2,9 @@
  * ─────────────────────────────────────────────────────────────
  *  CLIENT REVIEWS
  * ─────────────────────────────────────────────────────────────
- *  Only entries with `approved: true` appear on the live website.
- *  The "Reviews" section stays hidden until at least one is approved.
+ *  These are only the starting drafts. Manage reviews live in
+ *  /admin → Website content → Client reviews.
+ *  Only reviews switched to "Show on website" appear.
  *
  *  How to add a real review:
  *   1. Ask the client for a short quote (or send them one of the drafts
@@ -96,4 +97,3 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const approvedTestimonials = testimonials.filter((t) => t.approved);

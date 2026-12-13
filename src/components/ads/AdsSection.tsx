@@ -8,6 +8,7 @@ import { Tilt } from "@/components/ui/Tilt";
 import { PhoneVideo } from "./PhoneVideo";
 import { RadiusMap } from "./RadiusMap";
 import { Credentials } from "./Credentials";
+import { useContent } from "@/components/content/ContentProvider";
 
 const placements = [
   { label: "Facebook feed", x: "-left-6 top-[12%]", d: 0 },
@@ -40,6 +41,7 @@ const features: { icon: IconName; title: string; body: string }[] = [
 ];
 
 export function AdsSection() {
+  const { credentials } = useContent();
   return (
     <section id="ads" className="relative overflow-hidden bg-paper py-20 sm:py-28">
       <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
@@ -87,7 +89,7 @@ export function AdsSection() {
             </div>
           </div>
 
-          <Credentials className="mt-6" />
+          <Credentials items={credentials} className="mt-6" />
 
           <Link
             href="/solutions/meta-google-ads"

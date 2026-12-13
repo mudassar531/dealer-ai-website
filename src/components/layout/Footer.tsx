@@ -8,7 +8,8 @@ import {
   WhatsAppIcon,
   YouTubeIcon,
 } from "@/components/ui/Icon";
-import { site, whatsappUrl } from "@/config/site";
+import { site } from "@/config/site";
+import { whatsappLink, type SiteContent } from "@/lib/content-schema";
 import { solutions } from "@/data/solutions";
 
 const company = [
@@ -24,12 +25,14 @@ const legal = [
   { label: "Terms of service", href: "/terms" },
 ];
 
-export function Footer() {
+export function Footer({ content }: { content: SiteContent }) {
+  const whatsappUrl = whatsappLink(content);
+  const c = content.contact;
   const socials = [
-    { href: site.social.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-    { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },
-    { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
-    { href: site.social.youtube, label: "YouTube", Icon: YouTubeIcon },
+    { href: content.social.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+    { href: content.social.facebook, label: "Facebook", Icon: FacebookIcon },
+    { href: content.social.instagram, label: "Instagram", Icon: InstagramIcon },
+    { href: content.social.youtube, label: "YouTube", Icon: YouTubeIcon },
   ].filter((s) => s.href);
 
   return (
@@ -44,13 +47,13 @@ export function Footer() {
               dealerships, set up and managed by our engineers.
             </p>
             <ul className="mt-6 space-y-3 text-[15px]">
-              {site.contactEmail && (
+              {c.email && (
                 <li>
                   <a
-                    href={`mailto:${site.contactEmail}`}
+                    href={`mailto:${c.email}`}
                     className="inline-flex items-center gap-2.5 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 text-brand-400" /> {site.contactEmail}
+                    <Mail className="h-4 w-4 text-brand-400" /> {c.email}
                   </a>
                 </li>
               )}
@@ -62,13 +65,13 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 hover:text-white"
                   >
-                    <WhatsAppIcon className="h-4 w-4 text-emerald-400" /> WhatsApp {site.whatsappDisplay}
+                    <WhatsAppIcon className="h-4 w-4 text-emerald-400" /> WhatsApp {c.whatsappDisplay}
                   </a>
                 </li>
               )}
-              {site.location && (
+              {c.location && (
                 <li className="inline-flex items-center gap-2.5">
-                  <MapPin className="h-4 w-4 text-brand-400" /> {site.location}
+                  <MapPin className="h-4 w-4 text-brand-400" /> {c.location}
                 </li>
               )}
             </ul>

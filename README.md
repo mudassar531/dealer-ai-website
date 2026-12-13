@@ -16,22 +16,19 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deploye
 | `/privacy`, `/terms` | Legal pages |
 | `/admin` | Password-protected **lead inbox**: read, search, export (CSV) and delete demo requests |
 
-## Editing content (no coding needed)
+## Editing content live (no coding, no redeploy)
 
-| To change… | Edit |
-| --- | --- |
-| Company name, email, WhatsApp, booking link, social links, announcement bar | `src/config/site.ts` |
-| **Client reviews** | `src/data/testimonials.ts` (see below) |
-| Packages, prices and add-ons | `src/data/pricing.ts` |
-| Solution pages (headlines, features, FAQs) | `src/data/solutions.ts` |
-| Trial timeline, replace-your-stack table, integrations, home FAQ | `src/data/home.ts` |
-| Trial contents and the two engineers | `src/data/trial.ts` |
+Sign in at **`/admin`** and open **Website content**. You can edit the announcement bar, home headline, trial length and engineer count, contact and WhatsApp details, social links, experience figures, client reviews, home FAQs, prices and plans. **Save and publish** updates the live website immediately.
 
-Commit and push the change, and Vercel redeploys in about a minute.
+Content is stored as JSON in the private Vercel Blob store (`content/<environment>/site.json`), so preview deployments never change the live site. Until something is saved, the defaults in `src/lib/content-schema.ts` are shown.
+
+Text fields can use `{days}` and `{engineers}`; they're filled in from the trial settings.
+
+Product copy (solution pages, the replace-your-stack table, trial timeline) lives in `src/data/*.ts`; brand name and SEO in `src/config/site.ts`.
 
 ### Client reviews
 
-Reviews only appear on the live site when `approved: true`. The reviews section stays hidden until at least one is approved. The file contains draft quotes you can send to clients to edit and approve. Publish only words a real client said or signed off on, with their permission to use their name. The FTC's rule on fake reviews (16 CFR Part 465) applies to business websites.
+Only reviews switched to "Show on website" appear, and the reviews section stays hidden until at least one is. Publish only words a real client said or approved, with their permission. The FTC's rule on fake reviews (16 CFR Part 465) applies to business websites.
 
 ## Where form submissions go
 

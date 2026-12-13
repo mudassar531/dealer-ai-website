@@ -3,7 +3,8 @@ import { LoaderCircle } from "lucide-react";
 import { adminConfigured, isAdmin } from "@/lib/admin-auth";
 import { leadStoreConfigured, listLeads } from "@/lib/leads";
 import { AdminLogin } from "@/components/admin/AdminLogin";
-import { LeadInbox } from "@/components/admin/LeadInbox";
+import { AdminDashboard } from "@/components/admin/AdminDashboard";
+import { getContent } from "@/lib/content";
 
 export default function AdminPage() {
   return (
@@ -37,6 +38,6 @@ async function AdminContent() {
 
   if (!authed) return <AdminLogin />;
 
-  const leads = await listLeads();
-  return <LeadInbox leads={leads} storeConfigured={leadStoreConfigured()} />;
+  const [leads, content] = await Promise.all([listLeads(), getContent()]);
+  return <AdminDashboard leads={leads} content={content} storeConfigured={leadStoreConfigured()} />;
 }

@@ -1,15 +1,18 @@
 import { Quote, Star } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { approvedTestimonials } from "@/data/testimonials";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
  * Client reviews. Renders nothing until at least one entry in
  * src/data/testimonials.ts is marked `approved: true`.
  */
-export function Testimonials({ className }: { className?: string }) {
-  const items = approvedTestimonials;
+export async function Testimonials({ className }: { className?: string }) {
+  const content = await getContent();
+  const items = content.reviews
+    .filter((r) => r.approved)
+    .map((r) => ({ ...r, services: r.services.split(",").map((x) => x.trim()).filter(Boolean) }));
   if (items.length === 0) return null;
 
   const avg = items.reduce((sum, t) => sum + t.rating, 0) / items.length;

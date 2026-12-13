@@ -1,11 +1,12 @@
 import { WhatsAppIcon } from "@/components/ui/Icon";
-import { whatsappUrl } from "@/config/site";
+import { whatsappLink, type SiteContent } from "@/lib/content-schema";
 
-export function WhatsAppFloat() {
-  if (!whatsappUrl) return null;
+export function WhatsAppFloat({ content }: { content: SiteContent }) {
+  const url = whatsappLink(content);
+  if (!url) return null;
   return (
     <a
-      href={whatsappUrl}
+      href={url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

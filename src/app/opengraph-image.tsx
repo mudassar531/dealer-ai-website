@@ -1,11 +1,13 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
+import { getContent } from "@/lib/content";
 
 export const alt = `${site.name}: the AI front desk for every rooftop`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const { trial } = await getContent();
   return new ImageResponse(
     (
       <div
@@ -53,9 +55,9 @@ export default function OpengraphImage() {
               color: "#071224",
             }}
           >
-            14-day free trial
+            {`${trial.days}-day free trial`}
           </div>
-          <div style={{ fontSize: 26, color: "#cbd5e1" }}>with two dedicated engineers</div>
+          <div style={{ fontSize: 26, color: "#cbd5e1" }}>{`with ${trial.engineers} dedicated engineers`}</div>
         </div>
       </div>
     ),

@@ -2,10 +2,13 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Section";
+import { ContentProvider } from "@/components/content/ContentProvider";
+import { getContent } from "@/lib/content";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const content = await getContent();
   return (
-    <>
+    <ContentProvider value={content}>
     <Header />
     <main id="main" className="flex-1">
     <section className="relative overflow-hidden bg-navy-900 py-32 text-center text-white">
@@ -25,7 +28,7 @@ export default function NotFound() {
       </Container>
     </section>
     </main>
-    <Footer />
-    </>
+    <Footer content={content} />
+    </ContentProvider>
   );
 }

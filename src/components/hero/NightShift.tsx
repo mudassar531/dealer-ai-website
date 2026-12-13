@@ -52,16 +52,20 @@ const LINE_PAUSE_MS = 650;
 const RING_MS = 1300;
 const BOOKED_MS = 2600;
 
-function formatClock(totalMinutes: number) {
-  const m = totalMinutes % (24 * 60);
-  const h24 = Math.floor(m / 60);
-  const mm = String(m % 60).padStart(2, "0");
-  const suffix = h24 >= 12 ? "PM" : "AM";
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  return `${h12}:${mm} ${suffix}`;
+function formatTime(d: Date) {
+  return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
 }
 
-const START_MIN = 21 * 60 + 41; // 9:41 PM
+/** Typical dealership hours: Mon–Sat 9 AM–8 PM in the visitor's own timezone. */
+function storeState(d: Date | null) {
+  if (!d) return { open: false, label: "Showroom closed at 8:00 PM" };
+  const day = d.getDay();
+  const h = d.getHours() + d.getMinutes() / 60;
+  if (day >= 1 && day <= 6 && h >= 9 && h < 20) return { open: true, label: "Showroom open, every rep is on another call" };
+  if (day === 0) return { open: false, label: "Showroom closed today" };
+  if (h < 9) return { open: false, label: "Showroom opens at 9:00 AM" };
+  return { open: false, label: "Showroom closed at 8:00 PM" };
+}
 
 export function NightShift({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -72,7 +76,7 @@ export function NightShift({ className }: { className?: string }) {
   const [phase, setPhase] = useState<Phase>("ringing");
   const [lineIdx, setLineIdx] = useState(0);
   const [chars, setChars] = useState(0);
-  const [clock, setClock] = useState(START_MIN);
+  const [now, setNow] = useState<Date | null>(null);
   const [answered, setAnswered] = useState(11);
   const [bookedCount, setBookedCount] = useState(6);
   const [booked, setBooked] = useState<(Scenario["booking"] & { id: number })[]>([
@@ -96,12 +100,15 @@ export function NightShift({ className }: { className?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The clock keeps running through the night.
+  // A real clock in the visitor's own timezone, ticking every second.
   useEffect(() => {
-    if (reduced || !inView) return;
-    const id = setInterval(() => setClock((c) => c + 1), 1600);
-    return () => clearInterval(id);
-  }, [reduced, inView]);
+    const first = setTimeout(() => setNow(new Date()), 0);
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, []);
 
   // Call script state machine.
   useEffect(() => {
@@ -134,7 +141,6 @@ export function NightShift({ className }: { className?: string }) {
     } else {
       t = setTimeout(() => {
         setIdx((i) => (i + 1) % scenarios.length);
-        setClock((c) => c + 14);
         setPhase("ringing");
         setLineIdx(0);
         setChars(0);
@@ -143,6 +149,7 @@ export function NightShift({ className }: { className?: string }) {
     return () => clearTimeout(t);
   }, [phase, lineIdx, chars, sc, reduced, inView]);
 
+  const store = storeState(now);
   const visibleLines = phase === "ringing" ? [] : sc.lines.slice(0, lineIdx + 1);
   const speaking = phase === "talking" ? sc.lines[lineIdx].who : null;
 
@@ -153,19 +160,24 @@ export function NightShift({ className }: { className?: string }) {
         "relative overflow-hidden rounded-[28px] bg-navy-950 text-white shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10",
         className,
       )}
-      aria-label="Animated example: an AI voice agent answering after-hours dealership calls"
+      aria-label="Live demo: an AI voice agent answering dealership calls, shown on your own clock"
       role="img"
     >
       <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
 
       {/* Store status + clock */}
       <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-        <span className="flex items-center gap-2 text-[13px] text-slate-300">
-          <span className="h-2 w-2 rounded-full bg-rose-400" />
-          Showroom closed at 8:00 PM
+        <span className="flex min-w-0 items-center gap-2 text-[13px] text-slate-300">
+          <span className={cn("h-2 w-2 shrink-0 rounded-full", store.open ? "bg-amber-400" : "bg-rose-400")} />
+          <span className="truncate">{store.label}</span>
         </span>
-        <span className="font-display text-lg font-semibold tabular-nums" style={{ fontVariationSettings: '"opsz" 24' }}>
-          {formatClock(clock)}
+        <span
+          className="shrink-0 pl-3 font-display text-lg font-semibold tabular-nums"
+          style={{ fontVariationSettings: '"opsz" 24' }}
+          data-live-clock
+          suppressHydrationWarning
+        >
+          {now ? formatTime(now) : "--:--"}
         </span>
       </div>
 
@@ -178,7 +190,7 @@ export function NightShift({ className }: { className?: string }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[15px] font-semibold tabular-nums">{sc.caller}</p>
-            <p className="text-[12.5px] text-slate-400">{sc.line}</p>
+            <p className="text-[12.5px] text-slate-400">{store.open ? `${sc.line}, overflow` : sc.line}</p>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -253,8 +265,8 @@ export function NightShift({ className }: { className?: string }) {
       {/* Tonight so far */}
       <div className="relative border-t border-white/10 bg-white/[0.03] px-5 py-4">
         <div className="flex gap-6">
-          <Counter label="Calls answered since close" value={answered} />
-          <Counter label="Booked tonight" value={bookedCount} />
+          <Counter label={store.open ? "Overflow calls answered today" : "Calls answered since close"} value={answered} />
+          <Counter label={store.open ? "Booked today" : "Booked tonight"} value={bookedCount} />
         </div>
         <ul className="mt-3 space-y-1.5">
           <AnimatePresence initial={false}>
@@ -275,6 +287,13 @@ export function NightShift({ className }: { className?: string }) {
             ))}
           </AnimatePresence>
         </ul>
+        <p className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400" />
+          </span>
+          Live demo with sample calls, running on your clock
+        </p>
       </div>
     </div>
   );

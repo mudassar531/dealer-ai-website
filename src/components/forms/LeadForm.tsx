@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, LoaderCircle, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/Button";
-import { site, whatsappUrl } from "@/config/site";
+import { useContent } from "@/components/content/ContentProvider";
+import { whatsappLink } from "@/lib/content-schema";
 import { cn } from "@/lib/utils";
 
 const interestOptions = [
@@ -23,6 +24,9 @@ const rooftopOptions = ["1", "2–5", "6–20", "20+"];
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function LeadForm({ className, compact = false }: { className?: string; compact?: boolean }) {
+  const content = useContent();
+  const site = { contactEmail: content.contact.email, bookingUrl: content.contact.bookingUrl };
+  const whatsappUrl = whatsappLink(content);
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -81,7 +85,7 @@ export function LeadForm({ className, compact = false }: { className?: string; c
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
         <h3 className="mt-4 font-display text-2xl font-bold text-navy-900">Your trial request is in</h3>
         <p className="mt-2 text-slate-600">
-          An engineer will call you within one business day to book your kickoff and start your 14-day trial.
+          An engineer will call you within one business day to book your kickoff and start your {content.trial.days}-day trial.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {site.bookingUrl && (

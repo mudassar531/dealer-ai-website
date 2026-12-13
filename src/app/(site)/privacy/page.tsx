@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/sections/LegalPage";
 import { site } from "@/config/site";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   alternates: { canonical: "/privacy" },
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { contact } = await getContent();
   return (
     <LegalPage title="Privacy Policy" updated="December 2026">
       <p>
@@ -55,9 +57,9 @@ export default function PrivacyPage() {
       <h2>Your choices</h2>
       <p>
         You can ask us to access, correct or delete your information, or stop contacting you, at any time
-        {site.contactEmail ? (
+        {contact.email ? (
           <>
-            {" "}by emailing <a className="font-semibold text-brand-700" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            {" "}by emailing <a className="font-semibold text-brand-700" href={`mailto:${contact.email}`}>{contact.email}</a>
           </>
         ) : null}
         . Residents of certain US states may have additional rights under state privacy laws, and we will honor them.

@@ -8,6 +8,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Credentials } from "@/components/ads/Credentials";
 import { site } from "@/config/site";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -45,7 +46,8 @@ const whoWeServe = [
   { icon: Wrench, title: "Service departments", body: "Scheduling, reminders and follow-up that keep the service drive full." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const content = await getContent();
   return (
     <>
       <PageHero
@@ -71,7 +73,7 @@ export default function AboutPage() {
                 us the same thing: the technology only matters if it books real appointments and your team trusts it.
               </p>
               <p>
-                So we don&apos;t just hand you software. Every store starts with a free 14-day trial and two engineers
+                So we don&apos;t just hand you software. Every store starts with a free {content.trial.days}-day trial and {content.trial.engineers} engineers
                 who connect it, train it on your inventory and policies, and keep improving it with you.
               </p>
             </div>
@@ -97,7 +99,7 @@ export default function AboutPage() {
             title="The experience behind RooftopIQ"
             subtitle="We know how a store runs and how good software gets built. We've also planned and sold large Meta and Google ad campaigns, so we run your ads with the same care as your phones."
           />
-          <Credentials tone="dark" className="mt-10" />
+          <Credentials items={content.credentials} tone="dark" className="mt-10" />
         </Container>
       </section>
 

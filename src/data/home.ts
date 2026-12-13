@@ -127,12 +127,12 @@ export const integrationGroups: { label: string; items: string[] }[] = [
 
 export const homeFaqs: { q: string; a: string }[] = [
   {
-    q: "What's included in the 14-day free trial?",
+    q: "What's included in the {days}-day free trial?",
     a: "The AI voice agent on your sales and service lines, AI website chat and texting, CRM setup or integration with the CRM you already use, follow-up campaigns and review requests. It runs on your real phones and leads, and you get a results report at the end.",
   },
   {
-    q: "Who are the two engineers?",
-    a: "Two RooftopIQ engineers are assigned to your store for the whole trial. One connects your phones, CRM, inventory feed and calendars and manages your data. The other trains the AI on your store, writes the hand-off rules with you and reviews conversations every day. You work with them one-on-one.",
+    q: "Who are the {engineers} engineers?",
+    a: "{engineers} RooftopIQ engineers are assigned to your store for the whole trial. One connects your phones, CRM, inventory feed and calendars and manages your data. The other trains the AI on your store, writes the hand-off rules with you and reviews conversations every day. You work with them one-on-one.",
   },
   {
     q: "What does it cost after the trial?",

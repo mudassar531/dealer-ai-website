@@ -1,6 +1,8 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  SITE SETTINGS — edit this one file to rebrand the website.
+ *  SITE SETTINGS: brand name, SEO and the starting defaults.
+ *  Contact details, announcement bar, trial, reviews, FAQs and plans are
+ *  edited live in /admin → Website content (these values are only the defaults).
  * ─────────────────────────────────────────────────────────────
  *  Anything left as an empty string is simply hidden on the site.
  */
@@ -53,19 +55,4 @@ export type NavItem = {
   label: string;
   href: string;
   description?: string;
-};
-
-export const whatsappUrl = site.whatsapp
-  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`
-  : "";
-
-export const primaryCta = {
-  label: "Start 14-day free trial",
-  shortLabel: "Start free trial",
-  href: "/contact",
-};
-
-export const trial = {
-  days: 14,
-  engineers: 2,
 };

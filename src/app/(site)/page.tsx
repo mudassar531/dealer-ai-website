@@ -11,17 +11,18 @@ import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { RoiCalculator } from "@/components/demo/RoiCalculator";
-import { homeFaqs } from "@/data/home";
+import { getContent } from "@/lib/content";
 import { site } from "@/config/site";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const content = await getContent();
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.name,
     url: site.url,
     description: site.description,
-    ...(site.contactEmail ? { email: site.contactEmail } : {}),
+    ...(content.contact.email ? { email: content.contact.email } : {}),
   };
 
   return (
@@ -44,7 +45,7 @@ export default function HomePage() {
         </Container>
       </section>
       <Testimonials />
-      <Faq items={homeFaqs} />
+      <Faq items={content.faqs} />
       <CtaBand />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
     </>

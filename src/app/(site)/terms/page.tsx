@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/sections/LegalPage";
 import { site } from "@/config/site";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   alternates: { canonical: "/terms" },
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { contact } = await getContent();
   return (
     <LegalPage title="Terms of Service" updated="December 2026">
       <p>
@@ -43,9 +45,9 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms?{" "}
-        {site.contactEmail ? (
-          <a className="font-semibold text-brand-700" href={`mailto:${site.contactEmail}`}>
-            {site.contactEmail}
+        {contact.email ? (
+          <a className="font-semibold text-brand-700" href={`mailto:${contact.email}`}>
+            {contact.email}
           </a>
         ) : (
           "Use the contact page."
