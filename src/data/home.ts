@@ -1,81 +1,103 @@
 import type { IconName } from "@/components/ui/Icon";
 
-export const leakPoints: { icon: IconName; time: string; title: string; body: string; fix: string }[] = [
+export const steps: { when: string; title: string; body: string; icon: IconName }[] = [
   {
-    icon: "moon",
-    time: "7:42 PM · Sunday",
-    title: "After-hours calls go to voicemail",
-    body: "Shoppers call when they're free, which is often when your store is closed. Most never leave a message.",
-    fix: "AI voice agent answers, checks the car and books Monday's test drive.",
+    when: "Day 1",
+    icon: "users",
+    title: "Meet your two engineers",
+    body: "A kickoff call with the engineers assigned to your store. We mystery-shop your phones, forms and chat first, so we start from real numbers.",
   },
   {
-    icon: "hourglass",
-    time: "Lead waiting 3 h 12 min",
-    title: "Internet leads wait hours for a reply",
-    body: "By the time someone replies, the shopper has already heard back from two other dealers.",
-    fix: "AI replies in seconds with a real answer and a booking link.",
+    when: "Days 2–5",
+    icon: "plug",
+    title: "We connect everything",
+    body: "Phones, CRM, inventory feed, calendars and website. You approve every script, price rule and hand-off before anything goes live.",
   },
   {
-    icon: "repeat",
-    time: "Day 3 · no response",
-    title: "Follow-up stops after a couple of tries",
-    body: "Most buyers need several touches. Busy teams give up long before the customer is ready.",
-    fix: "Automated, polite follow-up for weeks until they buy or opt out.",
-  },
-  {
-    icon: "phoneOff",
-    time: "On hold · 4 min 30 s",
-    title: "Service lines ring on hold",
-    body: "Advisors are with customers, so callers hang up and book somewhere else.",
-    fix: "Service AI books the visit and texts the confirmation.",
-  },
-];
-
-export const steps: { title: string; body: string; icon: IconName }[] = [
-  {
-    icon: "search",
-    title: "Free missed-lead audit",
-    body: "We mystery-shop your store by phone, web form and chat, then show you exactly where leads are slipping through.",
-  },
-  {
-    icon: "settings",
-    title: "Custom build",
-    body: "We train the AI on your inventory, policies and tone, then connect your phones, CRM, calendars and website.",
-  },
-  {
+    when: "Day 6",
     icon: "rocket",
-    title: "Launch and train",
-    body: "Your team learns how to watch, take over and hand back conversations. You approve everything before it goes live.",
+    title: "The AI starts answering",
+    body: "Calls, texts and chats get answered around the clock. Your team can watch any conversation and take over with one tap.",
   },
   {
+    when: "Days 7–14",
     icon: "chart",
-    title: "Optimize every month",
-    body: "We review transcripts, tune answers and report appointments, shows and sales, not just conversations.",
+    title: "Tune it and read the results",
+    body: "Your engineers review transcripts every day, close gaps, and show you appointments booked, shown and sold.",
   },
 ];
 
-export const comparison: {
-  label: string;
-  us: true | string;
-  diy: boolean | string;
-  bdc: boolean | string;
+/**
+ * "Replace your stack" table. Tool names describe what dealers commonly use today;
+ * they're trademarks of their owners and are listed for comparison only.
+ * mode "built-in": RooftopIQ includes this capability. "plugs-in": RooftopIQ connects to it.
+ */
+export const stack: {
+  job: string;
+  tools: string[];
+  withUs: string;
+  mode: "built-in" | "plugs-in";
 }[] = [
   {
-    label: "Responds to every lead in seconds, 24/7",
-    us: true,
-    diy: "Only when staff are online",
-    bdc: "Business hours, usually",
+    job: "Two-way texting, sales and service",
+    tools: ["Podium", "Kenect"],
+    withUs: "Shared text inbox with AI replies and one-tap human takeover",
+    mode: "built-in",
   },
-  { label: "Knows your live inventory", us: true, diy: "Manual setup", bdc: "Rarely" },
   {
-    label: "Books straight into your calendar and CRM",
-    us: true,
-    diy: "Integrations you build yourself",
-    bdc: "Often re-typed by hand",
+    job: "BDC follow-up campaigns",
+    tools: ["CRM campaign tools", "CarNow ReConnect"],
+    withUs: "Multi-week text and email follow-up that stops the moment they reply",
+    mode: "built-in",
   },
-  { label: "Voice, chat, SMS and CRM in one system", us: true, diy: "Several tools to stitch together", bdc: "Phone only" },
-  { label: "Done-for-you setup and monthly tuning", us: true, diy: false, bdc: "Partially" },
-  { label: "Scales without adding headcount", us: true, diy: true, bdc: false },
+  {
+    job: "Website chat",
+    tools: ["Gubagoo", "ActivEngage", "CarNow"],
+    withUs: "AI chat that answers from live inventory and books the visit",
+    mode: "built-in",
+  },
+  {
+    job: "After-hours and overflow calls",
+    tools: ["Outsourced BDC", "Answering service"],
+    withUs: "AI voice agent on your sales and service lines, 24/7",
+    mode: "built-in",
+  },
+  {
+    job: "AI receptionist or AI BDC",
+    tools: ["Impel", "Toma"],
+    withUs: "Included, and tuned every week by your engineers",
+    mode: "built-in",
+  },
+  {
+    job: "Call recording and summaries",
+    tools: ["Car Wars", "CallRevu"],
+    withUs: "Every AI call recorded, transcribed and summarized in the customer record",
+    mode: "built-in",
+  },
+  {
+    job: "Reviews and reputation",
+    tools: ["Birdeye", "Reputation", "Podium"],
+    withUs: "Review requests after every sale and repair order, with drafted replies",
+    mode: "built-in",
+  },
+  {
+    job: "Calendars, forms and email blasts",
+    tools: ["Calendly", "Mailchimp", "Zapier"],
+    withUs: "Booking calendars, forms, email and automations in the same system",
+    mode: "built-in",
+  },
+  {
+    job: "Service scheduling",
+    tools: ["Xtime", "myKaarma"],
+    withUs: "Keep your scheduler. Appointments book straight into it",
+    mode: "plugs-in",
+  },
+  {
+    job: "Dealer CRM and DMS",
+    tools: ["VinSolutions", "Elead", "DealerSocket", "CDK"],
+    withUs: "Keep your CRM. Every lead, call and booking is written into it",
+    mode: "plugs-in",
+  },
 ];
 
 export const integrationGroups: { label: string; items: string[] }[] = [
@@ -97,52 +119,29 @@ export const integrationGroups: { label: string; items: string[] }[] = [
   },
 ];
 
-export const securityPoints: { icon: IconName; title: string; body: string }[] = [
-  {
-    icon: "check",
-    title: "Consent and opt-out on every text",
-    body: "Consent capture, STOP handling and quiet hours are on by default for every automated message.",
-  },
-  {
-    icon: "mic",
-    title: "Clear AI and recording disclosure",
-    body: "Callers are told they're speaking with a virtual assistant and that calls may be recorded.",
-  },
-  {
-    icon: "hand",
-    title: "Humans stay in control",
-    body: "Finance, pricing exceptions and complaints are handed to your team. You can take over any conversation.",
-  },
-  {
-    icon: "lock",
-    title: "Least-access data handling",
-    body: "We only connect the systems each workflow needs, with access you can review and revoke, built to support your FTC Safeguards Rule program.",
-  },
-];
-
 export const homeFaqs: { q: string; a: string }[] = [
   {
-    q: "What exactly do you set up for my dealership?",
-    a: "Depending on your package: an AI voice agent for sales and service calls, AI chat and SMS for internet leads, CRM pipelines and automations (or integration with the CRM you already use), review requests, and optional inventory-based ad campaigns. We build and manage it for you.",
+    q: "What's included in the 14-day free trial?",
+    a: "The AI voice agent on your sales and service lines, AI website chat and texting, CRM setup or integration with the CRM you already use, follow-up campaigns and review requests. It runs on your real phones and leads, and you get a results report at the end.",
+  },
+  {
+    q: "Who are the two engineers?",
+    a: "Two RooftopIQ engineers are assigned to your store for the whole trial. One connects your phones, CRM, inventory feed and calendars and manages your data. The other trains the AI on your store, writes the hand-off rules with you and reviews conversations every day. You work with them one-on-one.",
+  },
+  {
+    q: "What does it cost after the trial?",
+    a: "Pricing is coming soon. Before your trial ends we'll walk you through your results and the plan options. Nothing continues unless you decide it should.",
   },
   {
     q: "Do we have to replace our CRM or DMS?",
-    a: "No. Franchise dealers usually keep their CRM and DMS. We deliver leads, transcripts and appointments into your existing systems. For independent dealers without a good CRM, we can build one for you.",
-  },
-  {
-    q: "How long does it take to go live?",
-    a: "Most stores go live within a few weeks. The biggest factor is how quickly we get access to your phone system, CRM and inventory feed, and we handle the vendor coordination for you.",
+    a: "No. Franchise stores usually keep their CRM and DMS, and RooftopIQ writes every lead, call summary and appointment into them. Independent dealers without a good CRM can use ours.",
   },
   {
     q: "Will the AI say something wrong about price or financing?",
-    a: "The AI only uses information you approve: your inventory feed, store policies and current specials. It doesn't negotiate or quote rates or payments unless you allow it, and it hands those conversations to your team.",
+    a: "It only uses what you approve: your inventory feed, store policies and current specials. It doesn't negotiate or quote rates or payments unless you allow it, and it hands those conversations to your team.",
   },
   {
-    q: "Is automated texting and calling compliant?",
-    a: "We build in consent capture, opt-out handling, quiet hours, AI and recording disclosures, and registered business texting. We'll happily work alongside your compliance team or attorney on your specific requirements.",
-  },
-  {
-    q: "What does it cost?",
-    a: "Pricing is a one-time setup plus a monthly subscription, based on the products and number of rooftops. Book a call and we'll send a written quote after your free missed-lead audit.",
+    q: "Is automated calling and texting compliant?",
+    a: "Consent capture, opt-out handling, quiet hours, AI and call-recording disclosures and registered business texting are set up by default. We're glad to work alongside your compliance team or attorney on your specific requirements.",
   },
 ];

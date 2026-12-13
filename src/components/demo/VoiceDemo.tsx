@@ -22,8 +22,8 @@ const fieldLabels: Record<FieldKey, string> = {
 const scenarios: { id: string; label: string; meta: string; lines: Line[] }[] = [
   {
     id: "sales",
-    label: "Sales call · after hours",
-    meta: "Sunday 8:52 PM · sales line",
+    label: "Sales call, after hours",
+    meta: "Sunday 8:52 PM, sales line",
     lines: [
       {
         who: "ai",
@@ -32,12 +32,12 @@ const scenarios: { id: string; label: string; meta: string; lines: Line[] }[] = 
       {
         who: "caller",
         text: "Hi, I saw a gray 2023 F-150 XLT on your website. Is it still there?",
-        capture: { phone: "(214) 555-0148", intent: "Purchase · used truck" },
+        capture: { phone: "(214) 555-0148", intent: "Buying a used truck" },
       },
       {
         who: "ai",
         text: "It is! The 2023 F-150 XLT, stock F7712, with 21,300 miles. It has the 3.5 EcoBoost and the tow package. Would you like to come see it?",
-        capture: { vehicle: "2023 F-150 XLT · #F7712" },
+        capture: { vehicle: "2023 F-150 XLT, #F7712" },
       },
       {
         who: "caller",
@@ -52,14 +52,14 @@ const scenarios: { id: string; label: string; meta: string; lines: Line[] }[] = 
       {
         who: "ai",
         text: "You're booked for tomorrow at 5:30 PM with Andre, Chris. I've texted you the confirmation and directions. Anything else?",
-        capture: { appointment: "Mon 5:30 PM · test drive + appraisal", crm: "Lead created · summary attached" },
+        capture: { appointment: "Mon 5:30 PM, test drive + appraisal", crm: "Lead created, summary attached" },
       },
     ],
   },
   {
     id: "service",
-    label: "Service call · overflow",
-    meta: "Tuesday 7:41 AM · service line",
+    label: "Service call, overflow",
+    meta: "Tuesday 7:41 AM, service line",
     lines: [
       {
         who: "ai",
@@ -68,7 +68,7 @@ const scenarios: { id: string; label: string; meta: string; lines: Line[] }[] = 
       {
         who: "caller",
         text: "My check engine light came on this morning. Can I bring my Camry in?",
-        capture: { phone: "(469) 555-0193", intent: "Service · check engine light" },
+        capture: { phone: "(469) 555-0193", intent: "Service, check engine light" },
       },
       {
         who: "ai",
@@ -84,7 +84,7 @@ const scenarios: { id: string; label: string; meta: string; lines: Line[] }[] = 
       {
         who: "ai",
         text: "Yes. I've booked a diagnostic today at 10:30 AM as a waiter. Your advisor is Lisa, and I've texted you the confirmation.",
-        capture: { appointment: "Today 10:30 AM · diagnostic (waiter)", crm: "RO note added · advisor notified" },
+        capture: { appointment: "Today 10:30 AM, diagnostic (waiter)", crm: "RO note added, advisor notified" },
       },
     ],
   },
@@ -133,7 +133,7 @@ export function VoiceDemo({ className }: { className?: string }) {
   const speaker = shown > 0 && !done ? scenario.lines[shown - 1]?.who : null;
 
   return (
-    <div className={cn("overflow-hidden rounded-3xl bg-navy-900 text-white shadow-2xl ring-1 ring-white/10", className)}>
+    <div className={cn("overflow-hidden rounded-3xl bg-navy-950 text-white shadow-[0_40px_90px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10", className)}>
       <div className="flex flex-wrap gap-2 border-b border-white/10 p-3">
         {scenarios.map((s) => (
           <button
@@ -153,9 +153,9 @@ export function VoiceDemo({ className }: { className?: string }) {
       <div className="grid grid-cols-1 lg:grid-cols-5">
         <div className="border-white/10 p-5 lg:col-span-3 lg:border-r">
           <div className="flex items-center gap-3">
-            <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+            <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-brand-500/15 text-brand-400">
               <PhoneCall className="h-5 w-5" />
-              {active && <span className="absolute inset-0 animate-ping-slow rounded-full bg-emerald-400/25" />}
+              {active && <span className="absolute inset-0 animate-ping-slow rounded-full bg-brand-400/25" />}
             </span>
             <div className="flex-1">
               <p className="font-semibold">Incoming call</p>
@@ -164,7 +164,7 @@ export function VoiceDemo({ className }: { className?: string }) {
             <button
               type="button"
               onClick={toggle}
-              className="flex items-center gap-2 rounded-full bg-signal-400 px-4 py-2 text-sm font-bold text-navy-950 hover:bg-signal-300"
+              className="flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-navy-950 transition-colors hover:bg-brand-400"
             >
               {done ? (
                 <>
@@ -214,7 +214,7 @@ export function VoiceDemo({ className }: { className?: string }) {
                   <span
                     className={cn(
                       "flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
-                      l.who === "ai" ? "bg-brand-600" : "bg-white/15",
+                      l.who === "ai" ? "bg-brand-500 text-navy-950" : "bg-white/15",
                     )}
                   >
                     {l.who === "ai" ? <Bot className="h-4 w-4" /> : <UserRound className="h-4 w-4" />}
@@ -222,7 +222,7 @@ export function VoiceDemo({ className }: { className?: string }) {
                   <p
                     className={cn(
                       "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed",
-                      l.who === "ai" ? "rounded-tl-sm bg-brand-600/90" : "rounded-tr-sm bg-white/10 text-slate-100",
+                      l.who === "ai" ? "rounded-tl-sm bg-brand-500 text-navy-950" : "rounded-tr-sm bg-white/10 text-slate-100",
                     )}
                   >
                     {l.text}
@@ -233,8 +233,8 @@ export function VoiceDemo({ className }: { className?: string }) {
           </div>
         </div>
 
-        <div className="bg-navy-800/50 p-5 lg:col-span-2">
-          <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">CRM record · auto-filled</p>
+        <div className="bg-white/[0.03] p-5 lg:col-span-2">
+          <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">CRM record, filled in live</p>
           <dl className="mt-4 space-y-2.5">
             {(Object.keys(fieldLabels) as FieldKey[]).map((k) => {
               const v = captured[k];
@@ -243,14 +243,14 @@ export function VoiceDemo({ className }: { className?: string }) {
                   key={k}
                   className={cn(
                     "flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 ring-1 transition-all duration-500",
-                    v ? "bg-white/[0.07] ring-emerald-400/30" : "bg-white/[0.03] ring-white/10",
+                    v ? "bg-white/[0.07] ring-brand-400/40" : "bg-white/[0.03] ring-white/10",
                   )}
                 >
                   <dt className="text-xs text-slate-400">{fieldLabels[k]}</dt>
                   <dd className={cn("text-right text-[13px] font-medium", v ? "text-white" : "text-slate-600")}>
                     {v ? (
                       <span className="inline-flex items-center gap-1.5">
-                        {k === "crm" && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
+                        {k === "crm" && <CheckCircle2 className="h-3.5 w-3.5 text-brand-400" />}
                         {v}
                       </span>
                     ) : (

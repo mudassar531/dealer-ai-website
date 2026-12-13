@@ -158,15 +158,15 @@ export function ChatDemo({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("flex h-[560px] flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-900/10", className)}>
-      <div className="flex items-center gap-3 bg-gradient-to-r from-brand-700 to-brand-500 px-5 py-4 text-white">
-        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/20 font-display text-sm font-bold">
+    <div className={cn("flex h-[560px] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_70px_-28px_rgb(7_18_36/0.45)] ring-1 ring-navy-900/10", className)}>
+      <div className="flex items-center gap-3 bg-navy-900 px-5 py-4 text-white">
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 font-display text-sm font-bold text-navy-950">
           AI
-          <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-brand-600" />
+          <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-navy-900" />
         </span>
         <div className="flex-1">
-          <p className="font-semibold">Ava · Sample Motors</p>
-          <p className="text-xs text-brand-100">AI assistant · replies instantly</p>
+          <p className="font-semibold">Ava at Sample Motors</p>
+          <p className="text-xs text-slate-400">AI assistant, replies right away</p>
         </div>
         <button
           type="button"
@@ -177,7 +177,7 @@ export function ChatDemo({ className }: { className?: string }) {
         </button>
       </div>
 
-      <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4" aria-live="polite">
+      <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto bg-paper p-4" aria-live="polite">
         <AnimatePresence initial={false}>
           {messages.map((m, i) => (
             <motion.div
@@ -191,8 +191,8 @@ export function ChatDemo({ className }: { className?: string }) {
                 className={cn(
                   "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
                   m.from === "user"
-                    ? "rounded-br-sm bg-brand-600 text-white"
-                    : "rounded-bl-sm bg-white text-slate-700 ring-1 ring-slate-200",
+                    ? "rounded-br-sm bg-navy-900 text-white"
+                    : "rounded-bl-sm bg-white text-slate-700 ring-1 ring-navy-900/10",
                 )}
               >
                 {m.text}
@@ -202,7 +202,7 @@ export function ChatDemo({ className }: { className?: string }) {
           ))}
         </AnimatePresence>
         {typing && (
-          <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white px-4 py-3 ring-1 ring-slate-200" aria-label="Ava is typing">
+          <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white px-4 py-3 ring-1 ring-navy-900/10" aria-label="Ava is typing">
             {[0, 1, 2].map((d) => (
               <span
                 key={d}
@@ -222,7 +222,7 @@ export function ChatDemo({ className }: { className?: string }) {
                 key={c}
                 type="button"
                 onClick={() => send(c)}
-                className="rounded-full bg-brand-50 px-3 py-1.5 text-[13px] font-medium text-brand-700 ring-1 ring-brand-200 transition-colors hover:bg-brand-100"
+                className="rounded-full bg-white px-3 py-1.5 text-[13px] font-medium text-navy-800 ring-1 ring-navy-900/15 transition-all hover:-translate-y-px hover:ring-brand-500"
               >
                 {c}
               </button>
@@ -238,12 +238,12 @@ export function ChatDemo({ className }: { className?: string }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type a question, e.g. “Can I get financing?”"
-            className="h-11 flex-1 rounded-full bg-slate-100 px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
+            className="h-11 flex-1 rounded-full bg-paper px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
             autoComplete="off"
           />
           <button
             type="submit"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-500 text-navy-950 transition-colors hover:bg-brand-400 disabled:opacity-50"
             disabled={!input.trim() || typing}
             aria-label="Send"
           >
@@ -258,8 +258,8 @@ export function ChatDemo({ className }: { className?: string }) {
 function ChatCard({ card }: { card: Card }) {
   if (card.type === "vehicle") {
     return (
-      <div className="mt-2 flex w-[85%] max-w-xs items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200">
-        <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-100">
+      <div className="mt-2 flex w-[85%] max-w-xs items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-navy-900/10">
+        <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-paper">
           <CarArt className="w-full px-1" color="#64748b" />
         </div>
         <div className="min-w-0">
@@ -275,20 +275,20 @@ function ChatCard({ card }: { card: Card }) {
     <div
       className={cn(
         "mt-2 flex w-[85%] max-w-xs items-center gap-3 rounded-2xl p-3 ring-1",
-        booked ? "bg-emerald-50 ring-emerald-200" : "bg-amber-50 ring-amber-200",
+        booked ? "bg-brand-50 ring-brand-200" : "bg-amber-50 ring-amber-200",
       )}
     >
       <span
         className={cn(
           "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
-          booked ? "bg-emerald-500 text-white" : "bg-amber-500 text-white",
+          booked ? "bg-brand-500 text-navy-950" : "bg-amber-500 text-white",
         )}
       >
         {booked ? <CalendarCheck className="h-4 w-4" /> : <UserRound className="h-4 w-4" />}
       </span>
       <div className="min-w-0">
-        <p className={cn("text-[13px] font-semibold", booked ? "text-emerald-900" : "text-amber-900")}>{card.title}</p>
-        <p className={cn("flex items-center gap-1 text-xs", booked ? "text-emerald-700" : "text-amber-700")}>
+        <p className={cn("text-[13px] font-semibold", booked ? "text-brand-900" : "text-amber-900")}>{card.title}</p>
+        <p className={cn("flex items-center gap-1 text-xs", booked ? "text-brand-800" : "text-amber-800")}>
           <Database className="h-3 w-3" /> {card.meta}
         </p>
       </div>

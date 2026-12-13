@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="bg-navy-950 text-white">
+    <div className="flex min-h-screen flex-col bg-paper">
+      <header className="bg-navy-900 text-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <LogoMark className="h-8 w-8" />
+            <LogoMark className="h-8 w-8" variant="emerald" />
             <span className="font-display text-lg font-bold">{site.name}</span>
             <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-slate-300">Lead inbox</span>
           </Link>
           <Link href="/" className="text-sm text-slate-300 hover:text-white">
-            View website →
+            View website
           </Link>
         </div>
       </header>

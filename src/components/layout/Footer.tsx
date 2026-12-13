@@ -13,7 +13,7 @@ import { solutions } from "@/data/solutions";
 
 const company = [
   { label: "About", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Free trial", href: "/pricing" },
   { label: "Live demos", href: "/demo" },
   { label: "ROI calculator", href: "/demo#roi" },
   { label: "Contact", href: "/contact" },
@@ -34,13 +34,14 @@ export function Footer() {
 
   return (
     <footer className="bg-navy-950 text-slate-400">
+      <div className="lot-line text-white/10" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
-              {site.tagline}. Voice agents, chatbots, CRM and lead generation, built and managed for
-              your store.
+              {site.tagline}. AI voice agents, chat and texting, CRM and lead generation for car
+              dealerships, set up and managed by our engineers.
             </p>
             <ul className="mt-6 space-y-3 text-[15px]">
               {site.contactEmail && (

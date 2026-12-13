@@ -67,9 +67,9 @@ export function LeadInbox({ leads, storeConfigured }: { leads: StoredLead[]; sto
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Demo requests</h1>
+          <h1 className="text-3xl font-bold text-slate-900">Trial requests</h1>
           <p className="mt-1 text-slate-500">
-            {leads.length} lead{leads.length === 1 ? "" : "s"} from your website&apos;s &ldquo;Book a demo&rdquo; form
+            {leads.length} lead{leads.length === 1 ? "" : "s"} from your website&apos;s free-trial form
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -82,7 +82,7 @@ export function LeadInbox({ leads, storeConfigured }: { leads: StoredLead[]; sto
           </button>
           <a
             href="/api/admin/leads"
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-navy-950 hover:bg-brand-400"
           >
             <Download className="h-4 w-4" /> Export CSV
           </a>
@@ -119,7 +119,7 @@ export function LeadInbox({ leads, storeConfigured }: { leads: StoredLead[]; sto
           <Inbox className="h-10 w-10 text-slate-300" />
           <p className="mt-3 font-semibold text-slate-700">{leads.length ? "No leads match your search" : "No leads yet"}</p>
           <p className="mt-1 text-sm text-slate-500">
-            {leads.length ? "Try a different search." : "New demo requests from the website will appear here."}
+            {leads.length ? "Try a different search." : "New trial requests from the website will appear here."}
           </p>
         </div>
       ) : (

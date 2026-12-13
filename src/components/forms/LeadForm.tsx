@@ -77,11 +77,11 @@ export function LeadForm({ className, compact = false }: { className?: string; c
 
   if (status === "sent") {
     return (
-      <div className={cn("rounded-3xl bg-white p-8 text-center shadow-xl ring-1 ring-slate-900/10", className)}>
+      <div className={cn("rounded-3xl bg-white p-8 text-center shadow-xl ring-1 ring-navy-900/10", className)}>
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
-        <h3 className="mt-4 font-display text-2xl font-bold text-slate-900">Thanks, we&apos;ve got it!</h3>
+        <h3 className="mt-4 font-display text-2xl font-bold text-navy-900">Your trial request is in</h3>
         <p className="mt-2 text-slate-600">
-          We&apos;ll reach out within one business day to schedule your demo and free missed-lead audit.
+          An engineer will call you within one business day to book your kickoff and start your 14-day trial.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {site.bookingUrl && (
@@ -102,7 +102,7 @@ export function LeadForm({ className, compact = false }: { className?: string; c
   return (
     <form
       onSubmit={onSubmit}
-      className={cn("relative rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-900/10 sm:p-8", className)}
+      className={cn("relative rounded-3xl bg-white p-6 text-navy-900 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.5)] ring-1 ring-navy-900/10 sm:p-8", className)}
       noValidate
     >
       <div className="grid gap-4 sm:grid-cols-2">
@@ -119,7 +119,7 @@ export function LeadForm({ className, compact = false }: { className?: string; c
       </div>
 
       <fieldset className="mt-5">
-        <legend className="text-sm font-medium text-slate-700">What are you interested in?</legend>
+        <legend className="text-sm font-medium text-navy-800">What are you interested in?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {interestOptions.map((opt) => {
             const on = interests.includes(opt);
@@ -132,8 +132,8 @@ export function LeadForm({ className, compact = false }: { className?: string; c
                 className={cn(
                   "rounded-full px-3.5 py-1.5 text-[13px] font-medium ring-1 transition-colors",
                   on
-                    ? "bg-brand-600 text-white ring-brand-600"
-                    : "bg-white text-slate-600 ring-slate-200 hover:ring-slate-300",
+                    ? "bg-navy-900 text-white ring-navy-900"
+                    : "bg-white text-slate-600 ring-navy-900/15 hover:ring-slate-300",
                 )}
               >
                 {opt}
@@ -145,7 +145,7 @@ export function LeadForm({ className, compact = false }: { className?: string; c
 
       {!compact && (
         <div className="mt-5">
-          <label htmlFor="lead-message" className="text-sm font-medium text-slate-700">
+          <label htmlFor="lead-message" className="text-sm font-medium text-navy-800">
             Anything we should know? (optional)
           </label>
           <textarea
@@ -153,7 +153,7 @@ export function LeadForm({ className, compact = false }: { className?: string; c
             name="message"
             rows={3}
             placeholder="e.g. We miss a lot of calls on Saturdays and use VinSolutions."
-            className="mt-1.5 w-full rounded-xl bg-slate-50 px-4 py-3 text-[15px] text-slate-900 ring-1 ring-slate-200 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl bg-paper px-4 py-3 text-[15px] text-slate-900 ring-1 ring-navy-900/15 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
           />
         </div>
       )}
@@ -203,13 +203,13 @@ export function LeadForm({ className, compact = false }: { className?: string; c
             <LoaderCircle className="h-5 w-5 animate-spin" /> Sending…
           </>
         ) : (
-          "Book my free demo"
+          "Start my free trial"
         )}
       </button>
       <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">
         By submitting, you agree that we may contact you about your request by email, phone or WhatsApp. No spam,
         ever. See our{" "}
-        <a href="/privacy" className="underline hover:text-slate-700">
+        <a href="/privacy" className="underline hover:text-navy-800">
           privacy policy
         </a>
         .
@@ -236,9 +236,9 @@ function Input({
   const id = `lead-${name}`;
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="text-sm font-medium text-navy-800">
         {label}
-        {required && <span className="text-brand-600"> *</span>}
+        {required && <span className="text-brand-700"> *</span>}
       </label>
       <input
         id={id}
@@ -249,8 +249,8 @@ function Input({
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          "mt-1.5 h-12 w-full rounded-xl bg-slate-50 px-4 text-[15px] text-slate-900 ring-1 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none",
-          error ? "ring-rose-400" : "ring-slate-200",
+          "mt-1.5 h-12 w-full rounded-xl bg-paper px-4 text-[15px] text-slate-900 ring-1 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none",
+          error ? "ring-rose-400" : "ring-navy-900/15",
         )}
       />
       {error && (
@@ -266,14 +266,14 @@ function Select({ name, label, options }: { name: string; label: string; options
   const id = `lead-${name}`;
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="text-sm font-medium text-navy-800">
         {label}
       </label>
       <select
         id={id}
         name={name}
         defaultValue=""
-        className="mt-1.5 h-12 w-full appearance-none rounded-xl bg-slate-50 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_14px_center] bg-no-repeat px-4 text-[15px] text-slate-900 ring-1 ring-slate-200 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
+        className="mt-1.5 h-12 w-full appearance-none rounded-xl bg-paper bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_14px_center] bg-no-repeat px-4 text-[15px] text-slate-900 ring-1 ring-navy-900/15 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
       >
         <option value="" disabled>
           Select…

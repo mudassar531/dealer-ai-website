@@ -57,7 +57,7 @@ export default function PrivacyPage() {
         You can ask us to access, correct or delete your information, or stop contacting you, at any time
         {site.contactEmail ? (
           <>
-            {" "}by emailing <a className="font-semibold text-brand-600" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            {" "}by emailing <a className="font-semibold text-brand-700" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </>
         ) : null}
         . Residents of certain US states may have additional rights under state privacy laws, and we will honor them.

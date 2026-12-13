@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { animate, useMotionValue } from "motion/react";
 import { ChevronDown, Info } from "lucide-react";
 import { cn, formatNumber, formatUSD } from "@/lib/utils";
 
@@ -95,9 +96,9 @@ export function RoiCalculator({ className }: { className?: string }) {
   const set = (k: keyof State, v: number) => setS((prev) => ({ ...prev, [k]: v }));
 
   return (
-    <div className={cn("grid overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-900/10 lg:grid-cols-2", className)}>
+    <div className={cn("grid overflow-hidden rounded-[24px] bg-white ring-1 ring-navy-900/10 lg:grid-cols-2", className)}>
       <div className="p-6 sm:p-8">
-        <h3 className="font-display text-xl font-bold text-slate-900">Your store&apos;s numbers</h3>
+        <h3 className="font-display text-xl font-bold text-navy-900">Your store&apos;s numbers</h3>
         <p className="mt-1 text-sm text-slate-500">Move the sliders or type your own figures.</p>
         <div className="mt-6 space-y-6">
           {mainFields.map((f) => (
@@ -108,7 +109,7 @@ export function RoiCalculator({ className }: { className?: string }) {
         <button
           type="button"
           onClick={() => setShowAssumptions((v) => !v)}
-          className="mt-7 flex w-full items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-left text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+          className="mt-7 flex w-full items-center justify-between rounded-xl bg-paper px-4 py-3 text-left text-sm font-semibold text-navy-800 ring-1 ring-navy-900/10 hover:bg-navy-900/5"
           aria-expanded={showAssumptions}
         >
           Conversion assumptions (editable)
@@ -123,14 +124,18 @@ export function RoiCalculator({ className }: { className?: string }) {
         )}
       </div>
 
-      <div className="flex flex-col bg-navy-950 p-6 text-white sm:p-8">
+      <div className="flex flex-col bg-navy-900 p-6 text-white sm:p-8">
         <p className="text-sm font-medium text-slate-400">Estimated extra gross profit</p>
-        <p className="mt-2 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
-          {formatUSD(monthly)}
+        <p className="mt-2 font-display text-5xl font-bold tracking-tight tabular-nums sm:text-6xl">
+          <AnimatedNumber value={monthly} format={formatUSD} />
           <span className="ml-2 text-lg font-semibold text-slate-400">/ month</span>
         </p>
         <p className="mt-2 text-slate-300">
-          About <span className="font-semibold text-white">{formatUSD(monthly * 12)}</span> a year
+          About{" "}
+          <span className="font-semibold text-white">
+            <AnimatedNumber value={monthly * 12} format={formatUSD} />
+          </span>{" "}
+          a year
         </p>
 
         <ul className="mt-8 space-y-4" aria-label="Opportunity funnel">
@@ -172,10 +177,10 @@ function SliderField({ field, value, onChange }: { field: Field; value: number; 
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
-        <label htmlFor={id} className="text-sm font-medium text-slate-700">
+        <label htmlFor={id} className="text-sm font-medium text-navy-800">
           {field.label}
         </label>
-        <div className="flex items-center rounded-lg bg-slate-50 px-2 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-brand-500">
+        <div className="flex items-center rounded-lg bg-paper px-2 ring-1 ring-navy-900/15 focus-within:ring-2 focus-within:ring-brand-500">
           {field.prefix && <span className="text-sm text-slate-500">{field.prefix}</span>}
           <input
             type="number"
@@ -189,7 +194,7 @@ function SliderField({ field, value, onChange }: { field: Field; value: number; 
               const n = Number(e.target.value);
               if (!Number.isNaN(n)) onChange(Math.max(field.min, Math.min(field.max, n)));
             }}
-            className="w-16 bg-transparent py-1 text-right text-sm font-semibold text-slate-900 tabular-nums focus:outline-none"
+            className="w-16 bg-transparent py-1 text-right text-sm font-semibold text-navy-900 tabular-nums focus:outline-none"
           />
           {field.suffix && <span className="text-sm text-slate-500">{field.suffix}</span>}
         </div>
@@ -210,4 +215,14 @@ function SliderField({ field, value, onChange }: { field: Field; value: number; 
       {field.help && <p className="mt-1.5 text-xs text-slate-500">{field.help}</p>}
     </div>
   );
+}
+
+function AnimatedNumber({ value, format }: { value: number; format: (n: number) => string }) {
+  const mv = useMotionValue(value);
+  const [display, setDisplay] = useState(value);
+  useEffect(() => {
+    const controls = animate(mv, value, { duration: 0.6, ease: [0.2, 0.7, 0.2, 1], onUpdate: setDisplay });
+    return () => controls.stop();
+  }, [mv, value]);
+  return <>{format(display)}</>;
 }

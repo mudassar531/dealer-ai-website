@@ -3,21 +3,24 @@ import { integrationGroups } from "@/data/home";
 export function WorksWith() {
   const items = integrationGroups.flatMap((g) => g.items);
   return (
-    <section className="border-b border-slate-100 bg-white py-10">
-      <p className="text-center text-sm font-semibold tracking-wide text-slate-500">
-        Connects with the CRM, channels and calendars your store already uses
-      </p>
-      <div className="relative mt-6 overflow-hidden mask-fade-x">
-        <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
-          {[...items, ...items].map((name, i) => (
-            <span
-              key={`${name}-${i}`}
-              className="rounded-full bg-slate-50 px-5 py-2.5 text-[15px] font-semibold whitespace-nowrap text-slate-500 ring-1 ring-slate-200/80"
-              aria-hidden={i >= items.length}
-            >
-              {name}
-            </span>
-          ))}
+    <section className="border-b border-navy-900/10 bg-white py-9">
+      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
+        <p className="shrink-0 text-[15px] font-medium text-slate-500 lg:w-56">
+          Works with the CRM, phones and calendars you already run
+        </p>
+        <div className="relative min-w-0 flex-1 overflow-hidden mask-fade-x">
+          <div className="flex w-max animate-marquee items-center gap-12 hover:[animation-play-state:paused]">
+            {[...items, ...items].map((name, i) => (
+              <span
+                key={`${name}-${i}`}
+                className="font-display text-xl font-semibold whitespace-nowrap text-navy-900/45"
+                style={{ fontVariationSettings: '"opsz" 24' }}
+                aria-hidden={i >= items.length}
+              >
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

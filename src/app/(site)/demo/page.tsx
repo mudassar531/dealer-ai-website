@@ -20,12 +20,11 @@ export default function DemoPage() {
   return (
     <>
       <PageHero
-        eyebrow="Interactive demos"
-        title="See it work before you talk to anyone."
+        title="See it work before you talk to anyone"
         subtitle="Chat with a demo dealership assistant, watch the voice agent handle real-world calls, and estimate what it's worth to your store."
       >
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="#chat" variant="light">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href="#chat">
             <MessageSquareText className="h-4 w-4" /> Chat demo
           </ButtonLink>
           <ButtonLink href="#voice" variant="outlineLight">
@@ -37,13 +36,12 @@ export default function DemoPage() {
         </div>
       </PageHero>
 
-      <section id="chat" className="bg-slate-50 py-20 sm:py-28">
+      <section id="chat" className="bg-paper py-20 sm:py-28">
         <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading
               align="left"
-              eyebrow="AI chat & SMS"
-              title="Ask it what your customers ask."
+              title="Ask it what your customers ask"
               subtitle="This assistant works for a fictional store, Sample Motors. Tap a suggestion or type your own question: availability, trade-ins, financing, service or hours."
             />
             <ul className="mt-8 space-y-3 text-[15px] text-slate-700">
@@ -63,15 +61,14 @@ export default function DemoPage() {
       <section id="voice" className="bg-white py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow="AI voice agent"
-            title="Watch the AI handle a sales call and a service call."
+            title="Listen in on a sales call and a service call"
             subtitle="Press play to follow the conversation, and watch the customer record fill itself in as the call happens."
           />
           <VoiceDemo className="mx-auto mt-14 max-w-6xl" />
           {site.demoPhoneNumber && (
             <p className="mt-8 text-center text-lg text-slate-700">
               Prefer to hear it live? Call our demo line:{" "}
-              <a href={`tel:${site.demoPhoneNumber.replace(/[^\d+]/g, "")}`} className="font-bold text-brand-600">
+              <a href={`tel:${site.demoPhoneNumber.replace(/[^\d+]/g, "")}`} className="font-bold text-brand-700">
                 {site.demoPhoneNumber}
               </a>
             </p>
@@ -79,10 +76,9 @@ export default function DemoPage() {
         </Container>
       </section>
 
-      <section id="roi" className="bg-slate-50 py-20 sm:py-28">
+      <section id="roi" className="bg-paper py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow="ROI calculator"
             title="What is a missed lead worth to your store?"
             subtitle="Use your own numbers. Every assumption is visible and editable."
           />

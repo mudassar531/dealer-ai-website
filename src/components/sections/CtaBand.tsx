@@ -1,42 +1,38 @@
-import { CheckCircle2, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Container } from "@/components/ui/Section";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { site, whatsappUrl } from "@/config/site";
+import { site, trial, whatsappUrl } from "@/config/site";
 
-const included = [
-  "A mystery-shop of your phones, web forms and chat",
-  "A report of where leads are slipping, with recordings",
-  "A live demo of the AI trained on your inventory",
-  "A clear plan and written quote, with no obligation",
+const next = [
+  "An engineer calls you within one business day to book the kickoff",
+  "We mystery-shop your store before the call and show you what we found",
+  `Two engineers set everything up with you over the first ${trial.days} days`,
+  "You see your own appointments and results before deciding anything",
 ];
 
 export function CtaBand({ id = "get-started" }: { id?: string }) {
   return (
     <section id={id} className="relative overflow-hidden bg-navy-950 py-20 text-white sm:py-28">
-      <div className="absolute inset-0 bg-grid mask-fade-y opacity-70" aria-hidden="true" />
-      <div
-        className="absolute right-[-10%] bottom-[-30%] h-[700px] w-[800px] rounded-full bg-[radial-gradient(closest-side,rgb(58_102_255/0.3),transparent)]"
-        aria-hidden="true"
-      />
+      <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
         <div className="lg:sticky lg:top-28">
-          <p className="text-sm font-semibold tracking-wider text-signal-300 uppercase">Free missed-lead audit</p>
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl lg:leading-[1.08]">
-            See exactly how many deals your store is missing.
+          <h2 className="text-[2rem] leading-[1.08] font-bold text-white sm:text-[2.6rem] lg:text-[3.1rem]">
+            Start your {trial.days}-day free trial
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            Book a 30-minute demo. Before the call, we&apos;ll secret-shop your store the way a real customer would and
-            show you what we find.
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-300">
+            Tell us about your store. Here&apos;s what happens next:
           </p>
-          <ul className="mt-8 space-y-3">
-            {included.map((i) => (
-              <li key={i} className="flex items-start gap-3 text-slate-200">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-                {i}
+          <ol className="mt-7 space-y-4">
+            {next.map((step, i) => (
+              <li key={step} className="flex items-start gap-4 text-slate-200">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 font-display text-sm font-bold text-navy-950">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
               </li>
             ))}
-          </ul>
+          </ol>
           <div className="mt-10 flex flex-col gap-3 text-sm text-slate-300 sm:flex-row sm:flex-wrap sm:gap-6">
             {whatsappUrl && (
               <a
@@ -49,8 +45,8 @@ export function CtaBand({ id = "get-started" }: { id?: string }) {
               </a>
             )}
             {site.contactEmail && (
-              <a href={`mailto:${site.contactEmail}`} className="inline-flex items-center gap-2 font-medium hover:text-white">
-                <Mail className="h-5 w-5 text-brand-300" /> {site.contactEmail}
+              <a href={`mailto:${site.contactEmail}`} className="inline-flex items-center gap-2 font-medium break-all hover:text-white">
+                <Mail className="h-5 w-5 shrink-0 text-brand-400" /> {site.contactEmail}
               </a>
             )}
           </div>

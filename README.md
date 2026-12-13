@@ -1,6 +1,6 @@
-# Dealership AI website
+# RooftopIQ website
 
-Marketing website for an agency that sells **AI voice agents, AI chat & SMS, custom dealer CRMs, lead generation and service-department automation** to US car dealerships.
+Marketing website for RooftopIQ, which sells **AI voice agents, AI chat & SMS, custom dealer CRMs, lead generation and service-department automation** to US car dealerships.
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deployed on Vercel; every push to `main` redeploys automatically.
 
@@ -8,11 +8,11 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deploye
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home: hero with live product dashboard, problem section, product tabs, voice-agent spotlight, how it works, ROI calculator, reviews, comparison, responsible-AI section, FAQ, demo form |
+| `/` | Home: live “night shift” call console, where-deals-leak section, auto-advancing product tabs, replace-your-stack table, 14-day trial timeline, trial window sticker, ROI calculator, reviews, FAQ, trial form |
 | `/solutions/[slug]` | Six solution pages: AI Voice Agent, AI Chat & SMS, Dealer CRM & Integrations, Lead Generation & Ads, Service Department AI, Reviews & Reputation |
 | `/demo` | Interactive chat demo, voice-call demo (CRM record fills in as the call plays) and ROI calculator |
-| `/pricing` | Packages and add-ons |
-| `/about`, `/contact` | Company story and the "Book a demo" form |
+| `/pricing` | 14-day free trial (2 dedicated engineers), plans with pricing “coming soon”, add-ons |
+| `/about`, `/contact` | Company story and the “Start free trial” form |
 | `/privacy`, `/terms` | Legal pages |
 | `/admin` | Password-protected **lead inbox**: read, search, export (CSV) and delete demo requests |
 
@@ -24,7 +24,8 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deploye
 | **Client reviews** | `src/data/testimonials.ts` (see below) |
 | Packages, prices and add-ons | `src/data/pricing.ts` |
 | Solution pages (headlines, features, FAQs) | `src/data/solutions.ts` |
-| Home page problem cards, steps, comparison table, integrations, FAQ | `src/data/home.ts` |
+| Trial timeline, replace-your-stack table, integrations, home FAQ | `src/data/home.ts` |
+| Trial contents and the two engineers | `src/data/trial.ts` |
 
 Commit and push the change, and Vercel redeploys in about a minute.
 
@@ -34,7 +35,7 @@ Reviews only appear on the live site when `approved: true`. The reviews section 
 
 ## Where form submissions go
 
-The "Book a demo" form posts to `/api/lead`, which delivers each lead to **every** destination you configure (Vercel → Project → Settings → Environment Variables; see `.env.example`):
+The “Start free trial” form posts to `/api/lead`, which delivers each lead to **every** destination you configure (Vercel → Project → Settings → Environment Variables; see `.env.example`):
 
 1. **Vercel Blob (private)**: connect a Blob store under Vercel → Storage. Leads are saved as JSON files under `leads/YYYY-MM-DD/` and can be browsed in the Vercel dashboard.
 2. **Webhook**: set `LEAD_WEBHOOK_URL` to a HighLevel inbound webhook, Zapier, Make, n8n or Slack URL.

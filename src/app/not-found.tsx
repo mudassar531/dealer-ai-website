@@ -8,11 +8,11 @@ export default function NotFound() {
     <>
     <Header />
     <main id="main" className="flex-1">
-    <section className="relative overflow-hidden bg-navy-950 py-32 text-center text-white">
-      <div className="absolute inset-0 bg-grid mask-fade-y" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-navy-900 py-32 text-center text-white">
+      <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative">
         <p className="font-display text-7xl font-extrabold text-brand-400">404</p>
-        <h1 className="mt-4 text-3xl font-bold">This page took a wrong turn.</h1>
+        <h1 className="mt-4 text-3xl font-bold text-white">This page took a wrong turn.</h1>
         <p className="mt-3 text-slate-300">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
         <div className="mt-8 flex justify-center gap-3">
           <ButtonLink href="/" variant="light">

@@ -31,7 +31,7 @@ export function AdminLogin() {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto mt-8 max-w-sm rounded-3xl bg-white p-8 shadow-xl ring-1 ring-slate-200">
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-brand-400">
         <Lock className="h-5 w-5" />
       </span>
       <h1 className="mt-5 text-2xl font-bold text-slate-900">Sign in</h1>

@@ -1,7 +1,6 @@
 /**
- * Packages shown on the Pricing page and home page.
- * Add a `price` (e.g. "$1,497") and `priceNote` (e.g. "/month per rooftop") to show a number;
- * leave `price` empty to show "Custom quote".
+ * Plans shown on the Free trial & pricing page. Pricing is "coming soon";
+ * when it's ready, add `price` / `priceNote` and show them in src/app/(site)/pricing/page.tsx.
  */
 export type Package = {
   name: string;

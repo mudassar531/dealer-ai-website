@@ -48,9 +48,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow={`About ${site.name}`}
-        title="We help dealerships answer every customer, every time."
-        subtitle="We're a team of automation engineers and AI builders focused on one industry: automotive retail. We design, build and manage the AI agents, CRMs and integrations that turn shopper interest into showroom visits."
+        title="We help dealerships answer every customer, every time"
+        subtitle="RooftopIQ is a team of automation engineers and AI builders focused on one industry: automotive retail. We build and manage the AI agents, CRMs and integrations that turn shopper interest into showroom visits."
       />
 
       <section className="bg-white py-20 sm:py-28">
@@ -58,8 +57,7 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               align="left"
-              eyebrow="Our story"
-              title="Built from inside the dealership workflow"
+              title="Built around how a store actually runs"
             />
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-slate-600">
               <p>
@@ -72,18 +70,18 @@ export default function AboutPage() {
                 us the same thing: the technology only matters if it books real appointments and your team trusts it.
               </p>
               <p>
-                So we don&apos;t just hand you software. We set it up, connect it, train it on your store, and keep
-                improving it every month.
+                So we don&apos;t just hand you software. Every store starts with a free 14-day trial and two engineers
+                who connect it, train it on your inventory and policies, and keep improving it with you.
               </p>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {principles.map((p) => (
-              <div key={p.title} className="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200/80">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white">
+              <div key={p.title} className="rounded-2xl bg-paper p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-brand-400">
                   <Icon name={p.icon} className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 font-bold text-slate-900">{p.title}</h3>
+                <h3 className="mt-4 font-bold text-navy-900">{p.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{p.body}</p>
               </div>
             ))}
@@ -91,14 +89,14 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-paper py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Who we work with" title="Built for every kind of dealership" />
+          <SectionHeading title="Built for every kind of dealership" />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {whoWeServe.map((w) => (
-              <div key={w.title} className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80">
-                <w.icon className="h-8 w-8 text-brand-600" strokeWidth={1.5} />
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{w.title}</h3>
+              <div key={w.title} className="border-t-2 border-navy-900 pt-6">
+                <w.icon className="h-8 w-8 text-navy-700" strokeWidth={1.5} />
+                <h3 className="mt-4 text-lg font-bold text-navy-900">{w.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.body}</p>
               </div>
             ))}
@@ -107,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       <HowItWorks />
-      <Testimonials className="bg-slate-50" />
+      <Testimonials className="bg-paper" />
       <CtaBand />
     </>
   );

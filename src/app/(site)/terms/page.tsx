@@ -44,7 +44,7 @@ export default function TermsPage() {
       <p>
         Questions about these terms?{" "}
         {site.contactEmail ? (
-          <a className="font-semibold text-brand-600" href={`mailto:${site.contactEmail}`}>
+          <a className="font-semibold text-brand-700" href={`mailto:${site.contactEmail}`}>
             {site.contactEmail}
           </a>
         ) : (

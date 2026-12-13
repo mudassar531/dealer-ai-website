@@ -1,37 +1,72 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { steps } from "@/data/home";
+import { cn } from "@/lib/utils";
 
-export function HowItWorks() {
+export function HowItWorks({ title = "Your first 14 days" }: { title?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+  const [p, setP] = useState(0);
+  useMotionValueEvent(progress, "change", setP);
+
+  const reached = (i: number) => p >= i / (steps.length - 1) - 0.04;
+
   return (
     <section className="bg-white py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="How it works"
-          title="Live without adding work to your team"
-          subtitle="We do the setup, integrations and tuning. Your team keeps selling and servicing cars."
+          title={title}
+          subtitle="The trial runs on your real phones and leads, set up by two engineers, so by day 14 you're looking at your own results."
         />
-        <ol className="relative mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div
-            className="absolute top-7 right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 lg:block"
-            aria-hidden="true"
-          />
-          {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.1}>
-              <li className="relative text-center">
-                <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-600 shadow-lg ring-1 ring-slate-200">
-                  <Icon name={s.icon} className="h-6 w-6" />
-                  <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
-                    {i + 1}
-                  </span>
-                </span>
-                <h3 className="mt-6 text-lg font-bold text-slate-900">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-[15px] leading-relaxed text-slate-600">{s.body}</p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
+
+        <div ref={ref} className="relative mt-14">
+          {/* The road: a painted lane line that fills in as you scroll */}
+          <div className="absolute top-[26px] right-[12.5%] left-[12.5%] hidden lg:block" aria-hidden="true">
+            <div className="lot-line text-navy-900/15" />
+            <motion.div className="absolute inset-0 origin-left bg-brand-500" style={{ scaleX: progress, height: 3 }} />
+          </div>
+          <div className="absolute top-2 bottom-2 left-[25px] w-[3px] lg:hidden" aria-hidden="true">
+            <div className="h-full w-full bg-[linear-gradient(to_bottom,rgb(12_27_51/0.15)_55%,transparent_0)] bg-[length:3px_28px]" />
+            <motion.div className="absolute inset-0 origin-top bg-brand-500" style={{ scaleY: progress }} />
+          </div>
+
+          <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-6">
+            {steps.map((s, i) => {
+              const on = reached(i);
+              return (
+                <li key={s.title} className="relative flex gap-5 lg:block lg:text-center">
+                  <motion.span
+                    animate={{ scale: on ? 1 : 0.9 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                    className={cn(
+                      "relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-2xl ring-4 ring-white transition-colors duration-300 lg:mx-auto",
+                      on ? "bg-brand-500 text-navy-950" : "bg-paper text-navy-700",
+                    )}
+                  >
+                    <Icon name={s.icon} className="h-6 w-6" />
+                  </motion.span>
+                  <div>
+                    <p
+                      className={cn(
+                        "font-display text-sm font-semibold transition-colors lg:mt-5",
+                        on ? "text-brand-700" : "text-slate-400",
+                      )}
+                    >
+                      {s.when}
+                    </p>
+                    <h3 className="mt-1 text-xl font-bold">{s.title}</h3>
+                    <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-slate-600 lg:mx-auto">{s.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </Container>
     </section>
   );

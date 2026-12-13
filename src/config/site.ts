@@ -6,12 +6,12 @@
  */
 export const site = {
   /** Company / brand name shown in the logo, titles and copy. */
-  name: "Dealvox",
+  name: "RooftopIQ",
   /** Short tagline used in the footer and social previews. */
-  tagline: "AI agents and automation for car dealerships",
+  tagline: "The AI front desk for every rooftop",
   /** One-sentence description used for SEO and link previews. */
   description:
-    "AI voice agents, 24/7 chat and SMS, custom CRM integrations and lead-generation automation that turn every dealership call, click and chat into a booked appointment.",
+    "RooftopIQ answers every dealership call, text and chat, follows up with every lead and books appointments into your CRM, day and night. Start with a 14-day free trial and two dedicated engineers.",
 
   /** Production URL (used for SEO, sitemap and link previews). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dealer-ai-website.vercel.app",
@@ -43,9 +43,9 @@ export const site = {
   /** Thin bar at the very top of every page. Set `enabled: false` to hide. */
   announcement: {
     enabled: true,
-    text: "New: AI voice agents for service departments",
-    linkLabel: "Hear a sample call",
-    href: "/demo#voice",
+    text: "14-day free trial, set up with you by two dedicated engineers",
+    linkLabel: "Start your trial",
+    href: "/contact",
   },
 };
 
@@ -60,6 +60,12 @@ export const whatsappUrl = site.whatsapp
   : "";
 
 export const primaryCta = {
-  label: "Book a free demo",
-  href: site.bookingUrl || "/contact",
+  label: "Start 14-day free trial",
+  shortLabel: "Start free trial",
+  href: "/contact",
+};
+
+export const trial = {
+  days: 14,
+  engineers: 2,
 };

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, PlayCircle, ShieldCheck, XCircle } from "lucide-react";
+import { CheckCircle2, PlayCircle, ShieldCheck, XCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container, Eyebrow, SectionHeading } from "@/components/ui/Section";
+import { Container, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { Mockup } from "@/components/mockups/ProductMockups";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -38,21 +37,17 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
 
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="absolute inset-0 bg-grid mask-fade-y" aria-hidden="true" />
-        <div
-          className="absolute top-[-20%] right-[-10%] h-[700px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgb(58_102_255/0.3),transparent)]"
-          aria-hidden="true"
-        />
-        <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
-          <div>
-            <Eyebrow tone="dark">
-              <Icon name={s.icon} className="h-3.5 w-3.5" /> {s.name}
-            </Eyebrow>
-            <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold sm:text-5xl">{s.headline}</h1>
+      <section className="relative overflow-hidden bg-navy-900 text-white">
+        <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
+        <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="flex items-center gap-2 font-display text-[15px] font-semibold text-brand-400">
+              <Icon name={s.icon} className="h-4 w-4" /> {s.name}
+            </p>
+            <h1 className="mt-4 text-4xl leading-[1.06] font-bold text-white sm:text-5xl">{s.headline}</h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">{s.subhead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={primaryCta.href} variant="signal" size="lg">
+              <ButtonLink href={primaryCta.href} size="lg">
                 {primaryCta.label}
               </ButtonLink>
               <ButtonLink href={demoHref} variant="outlineLight" size="lg">
@@ -60,102 +55,97 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
               </ButtonLink>
             </div>
           </div>
-          <Reveal>
+          <div className="min-w-0 lg:col-span-7">
             <Mockup kind={s.mockup} />
-          </Reveal>
+          </div>
         </Container>
       </section>
 
-      {/* Pains → outcomes */}
+      {/* Before and after */}
       <section className="bg-white py-20 sm:py-24">
-        <Container className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl bg-rose-50/60 p-8 ring-1 ring-rose-100">
-            <p className="text-sm font-semibold tracking-wider text-rose-600 uppercase">Without it</p>
+        <Container>
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-navy-900/10 ring-1 ring-navy-900/10 lg:grid-cols-2">
+          <div className="bg-white p-8 sm:p-10">
+            <p className="font-display text-lg font-semibold text-rose-700">Without it</p>
             <ul className="mt-5 space-y-4">
               {s.pains.map((p) => (
-                <li key={p} className="flex gap-3 text-[15px] text-slate-700">
+                <li key={p} className="flex gap-3 text-[16px] text-slate-700">
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" /> {p}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl bg-emerald-50/60 p-8 ring-1 ring-emerald-100">
-            <p className="text-sm font-semibold tracking-wider text-emerald-700 uppercase">With {s.name}</p>
+          <div className="bg-brand-50 p-8 sm:p-10">
+            <p className="font-display text-lg font-semibold text-brand-800">With {s.name}</p>
             <ul className="mt-5 space-y-4">
               {s.outcomes.map((o) => (
-                <li key={o} className="flex gap-3 text-[15px] text-slate-700">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" /> {o}
+                <li key={o} className="flex gap-3 text-[16px] text-navy-800">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" /> {o}
                 </li>
               ))}
             </ul>
+          </div>
           </div>
         </Container>
       </section>
 
       {/* Features */}
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-paper py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Features" title={`What ${s.name} does for your store`} />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {s.features.map((f, i) => (
-              <Reveal key={f.title} delay={(i % 3) * 0.08} className="h-full">
-                <div className="h-full rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80 transition-shadow hover:shadow-lg">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
-                    <Icon name={f.icon} className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-slate-900">{f.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{f.body}</p>
-                </div>
-              </Reveal>
+          <SectionHeading title={`What ${s.name} does for your store`} />
+          <div className="mt-12 grid gap-x-10 gap-y-10 border-t-2 border-navy-900 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+            {s.features.map((f) => (
+              <div key={f.title}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-brand-400">
+                  <Icon name={f.icon} className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 text-xl font-bold">{f.title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{f.body}</p>
+              </div>
             ))}
           </div>
           {s.note && (
-            <p className="mx-auto mt-10 flex max-w-2xl items-center justify-center gap-2 text-center text-sm font-medium text-slate-600">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-500" /> {s.note}
+            <p className="mt-12 flex max-w-2xl items-center gap-2 text-[15px] font-medium text-slate-700">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-brand-600" /> {s.note}
             </p>
           )}
         </Container>
       </section>
 
-      {/* Steps */}
+      {/* Setup steps */}
       <section className="bg-white py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Getting started" title="How we set it up" />
-          <ol className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3">
+          <SectionHeading title="How your engineers set it up" subtitle="Part of your 14-day free trial, done with you one-on-one." />
+          <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {s.steps.map((st, i) => (
-              <li key={st.title} className="relative rounded-2xl bg-slate-50 p-7 ring-1 ring-slate-200/80">
-                <span className="font-display text-5xl font-extrabold text-brand-100">0{i + 1}</span>
-                <h3 className="mt-2 text-lg font-bold text-slate-900">{st.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{st.body}</p>
+              <li key={st.title} className="border-t-2 border-navy-900/10 pt-6">
+                <span className="font-display text-sm font-semibold text-brand-700">Step {i + 1}</span>
+                <h3 className="mt-1 text-xl font-bold">{st.title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{st.body}</p>
               </li>
             ))}
           </ol>
         </Container>
       </section>
 
-      <Testimonials className="bg-slate-50" />
+      <Testimonials className="bg-paper" />
 
       <Faq items={s.faqs} title={`${s.name}: common questions`} />
 
       {/* Related */}
       <section className="bg-white py-20">
         <Container>
-          <h2 className="text-center text-2xl font-bold text-slate-900">Works even better together</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <h2 className="text-2xl font-bold sm:text-3xl">Works even better together</h2>
+          <div className="mt-8 grid grid-cols-1 divide-y divide-navy-900/10 border-y border-navy-900/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5">
             {others.map((o) => (
-              <Link
-                key={o.slug}
-                href={`/solutions/${o.slug}`}
-                className="group rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80 transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-lg"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-600 ring-1 ring-slate-200 group-hover:bg-brand-600 group-hover:text-white">
+              <Link key={o.slug} href={`/solutions/${o.slug}`} className="group py-5 transition-colors sm:px-4 sm:first:pl-0">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper text-navy-800 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-brand-500 group-hover:text-navy-950">
                   <Icon name={o.icon} className="h-5 w-5" />
                 </span>
-                <p className="mt-4 font-semibold text-slate-900">{o.name}</p>
+                <p className="mt-3 font-semibold text-navy-900 underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-brand-500">
+                  {o.name}
+                </p>
                 <p className="mt-1 text-sm leading-snug text-slate-500">{o.short}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
-                  Learn more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
               </Link>
             ))}
           </div>

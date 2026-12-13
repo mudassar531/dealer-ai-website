@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/config/site";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], display: "swap" });
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   display: "swap",
+  axes: ["opsz", "wdth"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — AI Voice Agents, Chatbots & CRM for Car Dealerships`,
+    default: `${site.name}: AI front desk, chat & CRM for car dealerships`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -33,24 +33,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — AI agents that turn dealership leads into booked appointments`,
+    title: `${site.name}: the AI front desk for every rooftop`,
     description: site.description,
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — AI agents for car dealerships`,
+    title: `${site.name}: the AI front desk for every rooftop`,
     description: site.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060b1a",
+  themeColor: "#0c1b33",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${bricolage.variable}`}>
       <body className="flex min-h-screen flex-col">
         {children}
         <Analytics />

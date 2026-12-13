@@ -1,70 +1,79 @@
-import { CheckCircle2, PlayCircle } from "lucide-react";
+"use client";
+
+import { motion } from "motion/react";
+import { PlayCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
-import { HeroDashboard } from "@/components/mockups/HeroDashboard";
-import { primaryCta } from "@/config/site";
+import { NightShift } from "@/components/hero/NightShift";
+import { primaryCta, trial } from "@/config/site";
 
-const proof = ["Done-for-you setup", "Works with your current CRM", "Your team can take over any conversation"];
+const headline = ["Your store closes at 8.", "Your customers don't."];
+const ease = [0.2, 0.7, 0.2, 1] as const;
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="absolute inset-0 bg-grid mask-fade-y" aria-hidden="true" />
-      <div
-        className="absolute top-[-20%] left-1/2 h-[720px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(58_102_255/0.35),transparent)]"
+    <section className="relative overflow-hidden bg-navy-900 text-white">
+      <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
+      {/* Roofline silhouette: the brand mark, scaled up into the background */}
+      <svg
+        className="pointer-events-none absolute -right-40 -bottom-24 w-[900px] text-white/[0.035]"
+        viewBox="0 0 48 30"
         aria-hidden="true"
-      />
-      <div
-        className="absolute top-[30%] right-[-10%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(251_191_36/0.12),transparent)]"
-        aria-hidden="true"
-      />
+      >
+        <path d="M2 28 24 8 46 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
 
-      <Container className="relative pt-16 pb-10 text-center sm:pt-24">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-1.5 text-[13px] font-medium text-brand-100 ring-1 ring-white/10">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          </span>
-          AI agents + CRM automation built for car dealerships
-        </span>
+      <Container className="relative grid grid-cols-1 items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-24 lg:pb-28">
+        <div className="lg:col-span-7">
+          <h1 className="text-[2.7rem] leading-[1.02] font-bold text-white sm:text-6xl lg:text-[4.6rem]">
+            {headline.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-        <h1 className="mx-auto mt-6 max-w-5xl text-4xl leading-[1.05] font-extrabold sm:text-6xl lg:text-7xl">
-          Turn every call, click and chat into a <span className="text-gradient">booked appointment.</span>
-        </h1>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45, ease }}
+          >
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+              RooftopIQ answers every sales and service call, replies to every lead in seconds and books the
+              appointment into your CRM, all night and all weekend. Try it free for {trial.days} days with{" "}
+              {trial.engineers} engineers who set it up with you.
+            </p>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-          AI voice agents that answer every sales and service call, chatbots that reply to leads in seconds, and a
-          CRM that follows up for you, all connected to your inventory and the tools your store already uses.
-        </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={primaryCta.href} size="lg">
+                {primaryCta.label}
+              </ButtonLink>
+              <ButtonLink href="/demo#voice" size="lg" variant="outlineLight">
+                <PlayCircle className="h-5 w-5" /> Listen in on a call
+              </ButtonLink>
+            </div>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ButtonLink href={primaryCta.href} size="lg" variant="signal" className="w-full sm:w-auto">
-            {primaryCta.label}
-          </ButtonLink>
-          <ButtonLink href="/demo#voice" size="lg" variant="outlineLight" className="w-full sm:w-auto">
-            <PlayCircle className="h-5 w-5" /> Hear the AI take a call
-          </ButtonLink>
+            <p className="mt-8 max-w-lg text-sm leading-relaxed text-slate-400">
+              Plugs into VinSolutions, Elead, DealerSocket, DriveCentric and any CRM that accepts ADF/XML leads.
+            </p>
+          </motion.div>
         </div>
 
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-300">
-          {proof.map((p) => (
-            <li key={p} className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> {p}
-            </li>
-          ))}
-        </ul>
-      </Container>
-
-      <Container className="relative pb-0">
-        <div className="relative mx-auto max-w-6xl translate-y-0 pb-16 sm:pb-24">
-          <div
-            className="absolute -inset-x-6 top-10 bottom-10 rounded-[40px] bg-brand-500/20 blur-3xl"
-            aria-hidden="true"
-          />
-          <div className="relative">
-            <HeroDashboard />
-          </div>
-        </div>
+        <motion.div
+          className="lg:col-span-5"
+          initial={{ opacity: 0, y: 30, rotate: 1.5 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.9, delay: 0.3, ease }}
+        >
+          <NightShift />
+        </motion.div>
       </Container>
     </section>
   );
