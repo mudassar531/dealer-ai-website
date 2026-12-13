@@ -5,6 +5,7 @@ import { motion, useInView, type Variants } from "motion/react";
 import { Bell, CalendarCheck, Check, CheckCheck, Database, PhoneForwarded, PhoneIncoming, Send, Sparkles, Star } from "lucide-react";
 import type { MockupKey } from "@/data/solutions";
 import { AppWindow, Avatar, CarArt, Pill, Waveform } from "./primitives";
+import { PhoneVideo } from "@/components/ads/PhoneVideo";
 import { cn } from "@/lib/utils";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
@@ -250,41 +251,22 @@ export function CrmMock({ className }: { className?: string }) {
 /* ── Ads ────────────────────────────────────────────────────── */
 
 const campaigns = [
-  { name: "Aged inventory, 60+ days", appts: 31 },
-  { name: "Trade-in value offer", appts: 24 },
-  { name: "Truck month, F-150", appts: 18 },
-  { name: "Past-customer equity", appts: 12 },
+  { name: "Meta Reels, AI vehicle videos", appts: 31 },
+  { name: "Google vehicle ads, 25 mi", appts: 24 },
+  { name: "Google Search, trucks", appts: 18 },
+  { name: "Facebook, past customers", appts: 12 },
 ];
 
 export function AdsMock({ className }: { className?: string }) {
   const max = Math.max(...campaigns.map((c) => c.appts));
   return (
-    <AppWindow title="Campaigns, last 30 days" className={className} bodyClassName="grid gap-4 p-5 sm:grid-cols-5">
-      <div className="overflow-hidden rounded-xl ring-1 ring-navy-900/10 sm:col-span-2">
-        <div className="flex items-center gap-2 p-3">
-          <Avatar initials="SM" className="bg-navy-900" />
-          <div>
-            <p className="text-[12px] font-semibold text-navy-900">Sample Motors</p>
-            <p className="text-[10px] text-slate-400">Sponsored</p>
-          </div>
-        </div>
-        <p className="px-3 pb-2 text-[12px] text-slate-700">
-          Just arrived: 2023 F-150 XLT, one owner, 21k miles. Book a test drive in 60 seconds.
-        </p>
-        <div className="flex aspect-[4/3] items-center justify-center bg-paper">
-          <CarArt className="w-5/6" color="#13284a" />
-        </div>
-        <div className="flex items-center justify-between bg-paper/70 p-3">
-          <div>
-            <p className="text-[10px] text-slate-500">samplemotors.com</p>
-            <p className="text-[12px] font-semibold text-navy-900">$38,990</p>
-          </div>
-          <span className="rounded-md bg-navy-900 px-2.5 py-1 text-[11px] font-semibold text-white">Book now</span>
-        </div>
+    <AppWindow title="Meta and Google campaigns, last 30 days" className={className} bodyClassName="grid gap-5 p-5 sm:grid-cols-5">
+      <div className="flex items-center justify-center sm:col-span-2">
+        <PhoneVideo compact className="max-w-[200px] rounded-[30px] p-1.5" />
       </div>
       <div className="sm:col-span-3">
         <p className="font-display text-sm font-bold text-navy-900">Appointments by campaign</p>
-        <p className="text-[11px] text-slate-500">Every lead answered by AI within seconds</p>
+        <p className="text-[11px] text-slate-500">Meta and Google, within 25 miles of the store</p>
         <ul className="mt-4 space-y-3.5" aria-label="Appointments by campaign, sample data">
           {campaigns.map((c, i) => (
             <li key={c.name} className="group" title={`${c.name}: ${c.appts} appointments`}>

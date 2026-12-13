@@ -13,6 +13,7 @@ import { solutions } from "@/data/solutions";
 import { cn } from "@/lib/utils";
 
 const links = [
+  { label: "Ads", href: "/solutions/meta-google-ads" },
   { label: "Live demo", href: "/demo" },
   { label: "Free trial", href: "/pricing" },
   { label: "About", href: "/about" },

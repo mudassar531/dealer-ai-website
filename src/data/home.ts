@@ -87,6 +87,12 @@ export const stack: {
     mode: "built-in",
   },
   {
+    job: "Ad agency and video production",
+    tools: ["Local ad agency", "Video production"],
+    withUs: "Local Meta and Google campaigns, with AI-made videos of your inventory",
+    mode: "built-in",
+  },
+  {
     job: "Service scheduling",
     tools: ["Xtime", "myKaarma"],
     withUs: "Keep your scheduler. Appointments book straight into it",

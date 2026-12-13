@@ -5,6 +5,7 @@ import { PlayCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { NightShift } from "@/components/hero/NightShift";
+import { Tilt } from "@/components/ui/Tilt";
 import { primaryCta, trial } from "@/config/site";
 
 const headline = ["Your store closes at 8.", "Your customers don't."];
@@ -60,9 +61,19 @@ export function Hero() {
               </ButtonLink>
             </div>
 
-            <p className="mt-8 max-w-lg text-sm leading-relaxed text-slate-400">
-              Plugs into VinSolutions, Elead, DealerSocket, DriveCentric and any CRM that accepts ADF/XML leads.
-            </p>
+            <dl className="mt-10 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/10 pt-6">
+              {[
+                ["5 years", "in the automotive industry"],
+                ["10 years", "of software development worldwide"],
+                ["Meta + Google", "ads run and sold, hands-on"],
+              ].map(([v, k]) => (
+                <div key={k} className="pop-sm">
+                  <dt className="sr-only">{k}</dt>
+                  <dd className="font-display text-xl font-bold text-brand-400">{v}</dd>
+                  <dd className="text-[13px] text-slate-400">{k}</dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
         </div>
 
@@ -72,7 +83,9 @@ export function Hero() {
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease }}
         >
-          <NightShift />
+          <Tilt max={5}>
+            <NightShift />
+          </Tilt>
         </motion.div>
       </Container>
     </section>

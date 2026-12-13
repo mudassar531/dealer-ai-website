@@ -58,7 +58,7 @@ export default function ContactPage() {
                     <a
                       href={c.href}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="flex items-center gap-4 rounded-2xl bg-paper p-4 ring-1 ring-navy-900/10 transition-colors hover:bg-white hover:ring-brand-300"
+                      className="pop flex items-center gap-4 rounded-2xl bg-paper p-4 ring-1 ring-navy-900/10 hover:bg-white hover:ring-brand-300"
                     >
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-navy-900/10">
                         {c.icon}

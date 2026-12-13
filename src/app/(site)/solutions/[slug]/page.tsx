@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { Mockup } from "@/components/mockups/ProductMockups";
+import { Tilt } from "@/components/ui/Tilt";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -56,7 +57,9 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
             </div>
           </div>
           <div className="min-w-0 lg:col-span-7">
-            <Mockup kind={s.mockup} />
+            <Tilt max={4}>
+              <Mockup kind={s.mockup} />
+            </Tilt>
           </div>
         </Container>
       </section>
@@ -95,7 +98,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           <SectionHeading title={`What ${s.name} does for your store`} />
           <div className="mt-12 grid gap-x-10 gap-y-10 border-t-2 border-navy-900 pt-10 sm:grid-cols-2 lg:grid-cols-3">
             {s.features.map((f) => (
-              <div key={f.title}>
+              <div key={f.title} className="pop -m-5 rounded-2xl p-5 hover:bg-white">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-brand-400">
                   <Icon name={f.icon} className="h-5 w-5" />
                 </span>
@@ -138,7 +141,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           <h2 className="text-2xl font-bold sm:text-3xl">Works even better together</h2>
           <div className="mt-8 grid grid-cols-1 divide-y divide-navy-900/10 border-y border-navy-900/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5">
             {others.map((o) => (
-              <Link key={o.slug} href={`/solutions/${o.slug}`} className="group py-5 transition-colors sm:px-4 sm:first:pl-0">
+              <Link key={o.slug} href={`/solutions/${o.slug}`} className="pop group rounded-xl py-5 sm:px-4">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper text-navy-800 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-brand-500 group-hover:text-navy-950">
                   <Icon name={o.icon} className="h-5 w-5" />
                 </span>

@@ -63,10 +63,10 @@ export function PlatformTabs() {
                   aria-controls="platform-panel"
                   onClick={() => pick(i)}
                   className={cn(
-                    "group relative flex shrink-0 items-start gap-3 rounded-2xl px-4 py-3 text-left transition-colors lg:rounded-none lg:border-l-2 lg:px-5 lg:py-4",
+                    "group relative flex shrink-0 items-start gap-3 rounded-2xl px-4 py-3 text-left transition-[color,background-color,transform] duration-200 lg:rounded-none lg:border-l-2 lg:px-5 lg:py-4",
                     on
                       ? "bg-navy-900 text-white lg:border-brand-500 lg:bg-transparent lg:text-navy-900"
-                      : "bg-paper text-slate-600 hover:text-navy-900 lg:border-navy-900/10 lg:bg-transparent",
+                      : "bg-paper text-slate-600 hover:text-navy-900 lg:border-navy-900/10 lg:bg-transparent lg:hover:translate-x-1",
                   )}
                 >
                   <span

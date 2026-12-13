@@ -7,6 +7,7 @@ import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { TrialSticker } from "@/components/sections/TrialSticker";
+import { Tilt } from "@/components/ui/Tilt";
 import { engineers } from "@/data/trial";
 import { addOns, packages } from "@/data/pricing";
 import { primaryCta, trial } from "@/config/site";
@@ -60,7 +61,7 @@ export default function PricingPage() {
             />
             <div className="mt-10 space-y-6">
               {engineers.map((en) => (
-                <div key={en.title} className="flex gap-4">
+                <div key={en.title} className="pop -m-3 flex gap-4 rounded-2xl p-3 hover:bg-white">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-brand-400">
                     <en.icon className="h-5 w-5" />
                   </span>
@@ -73,7 +74,9 @@ export default function PricingPage() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <TrialSticker className="mx-auto max-w-xl" />
+            <Tilt max={4} className="mx-auto max-w-xl">
+              <TrialSticker />
+            </Tilt>
           </div>
         </Container>
       </section>
@@ -88,7 +91,7 @@ export default function PricingPage() {
           />
           <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-navy-900/10 ring-1 ring-navy-900/10 lg:grid-cols-3">
             {packages.map((p) => (
-              <div key={p.name} className={p.highlight ? "bg-navy-900 p-8 text-white" : "bg-white p-8"}>
+              <div key={p.name} className={p.highlight ? "pop relative bg-navy-900 p-8 text-white hover:z-10" : "pop relative bg-white p-8 hover:z-10"}>
                 <h3 className={p.highlight ? "text-2xl font-bold text-white" : "text-2xl font-bold"}>{p.name}</h3>
                 <p className={p.highlight ? "mt-2 text-slate-300" : "mt-2 text-slate-600"}>{p.forWho}</p>
                 <p className={p.highlight ? "mt-6 font-display text-xl font-semibold text-brand-400" : "mt-6 font-display text-xl font-semibold text-slate-400"}>
@@ -108,7 +111,7 @@ export default function PricingPage() {
 
           <div className="mt-14 grid gap-8 md:grid-cols-3">
             {addOns.map((a) => (
-              <div key={a.name} className="border-t-2 border-navy-900/10 pt-5">
+              <div key={a.name} className="pop -mx-4 rounded-xl border-t-2 border-navy-900/10 px-4 pt-5 pb-4 hover:bg-white">
                 <p className="text-lg font-semibold text-navy-900">{a.name}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{a.body}</p>
               </div>

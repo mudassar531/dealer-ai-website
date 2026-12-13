@@ -30,8 +30,8 @@ export function ReplaceStack() {
     <section id="replace" className="bg-paper py-20 sm:py-28">
       <Container>
         <SectionHeading
-          title="Ten logins, one front desk"
-          subtitle="Most stores pay separate vendors for texting, chat, call tracking, reviews and BDC campaigns. RooftopIQ does that work in one place and plugs into the CRM and scheduler you keep."
+          title="Eleven jobs. One front desk."
+          subtitle="Most stores pay separate vendors for texting, chat, call tracking, reviews, BDC campaigns and ads. RooftopIQ does that work in one place and plugs into the CRM and scheduler you keep."
         />
 
         <div ref={ref} className="mt-12 overflow-hidden rounded-[24px] bg-white ring-1 ring-navy-900/10">
@@ -49,7 +49,7 @@ export function ReplaceStack() {
               const handled = i < done;
               const plugs = row.mode === "plugs-in";
               return (
-                <li key={row.job} className="grid gap-3 px-5 py-5 sm:px-7 md:grid-cols-12 md:items-center md:gap-6">
+                <li key={row.job} className="pop-row grid gap-3 px-5 py-5 sm:px-7 md:grid-cols-12 md:items-center md:gap-6">
                   <p className="font-display text-[17px] font-semibold text-navy-900 md:col-span-3">{row.job}</p>
 
                   <div className="flex flex-wrap gap-1.5 md:col-span-4">

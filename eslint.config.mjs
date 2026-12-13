@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Node scripts (e.g. the ad-video renderer), not part of the website bundle.
+    "tools/**",
   ]),
 ]);
 

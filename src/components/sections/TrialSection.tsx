@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Section";
 import { TrialSticker } from "./TrialSticker";
+import { Tilt } from "@/components/ui/Tilt";
 import { trial } from "@/config/site";
 
 export function TrialSection() {
@@ -30,7 +31,9 @@ export function TrialSection() {
           </dl>
         </div>
         <div className="lg:col-span-6">
-          <TrialSticker className="mx-auto max-w-lg" />
+          <Tilt max={4} className="mx-auto max-w-lg">
+            <TrialSticker />
+          </Tilt>
         </div>
       </Container>
     </section>

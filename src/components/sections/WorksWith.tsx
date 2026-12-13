@@ -13,7 +13,7 @@ export function WorksWith() {
             {[...items, ...items].map((name, i) => (
               <span
                 key={`${name}-${i}`}
-                className="font-display text-xl font-semibold whitespace-nowrap text-navy-900/45"
+                className="font-display text-xl font-semibold whitespace-nowrap text-navy-900/45 transition-colors hover:text-navy-900"
                 style={{ fontVariationSettings: '"opsz" 24' }}
                 aria-hidden={i >= items.length}
               >

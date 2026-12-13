@@ -3,6 +3,7 @@ import { WorksWith } from "@/components/sections/WorksWith";
 import { LeakPoints } from "@/components/sections/LeakPoints";
 import { PlatformTabs } from "@/components/sections/PlatformTabs";
 import { ReplaceStack } from "@/components/sections/ReplaceStack";
+import { AdsSection } from "@/components/ads/AdsSection";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { TrialSection } from "@/components/sections/TrialSection";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -29,6 +30,7 @@ export default function HomePage() {
       <WorksWith />
       <LeakPoints />
       <PlatformTabs />
+      <AdsSection />
       <ReplaceStack />
       <HowItWorks />
       <TrialSection />

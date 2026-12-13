@@ -57,8 +57,8 @@ export const packages: Package[] = [
 
 export const addOns: { name: string; body: string }[] = [
   {
-    name: "Lead generation and ads management",
-    body: "Inventory-synced Facebook, Instagram and Google campaigns with landing pages and offer funnels.",
+    name: "Meta and Google ads management",
+    body: "Local Facebook, Instagram and Google campaigns, AI-made videos posted to your pages, and your own video studio.",
   },
   {
     name: "Database reactivation campaign",

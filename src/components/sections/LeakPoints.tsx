@@ -128,7 +128,7 @@ export function LeakPoints() {
 
           <ul className="divide-y divide-navy-900/10">
             {rows.map((r, i) => (
-              <li key={r.title} className="grid gap-4 px-5 py-5 sm:px-7 md:grid-cols-12 md:items-center">
+              <li key={r.title} className="pop-row grid gap-4 px-5 py-5 sm:px-7 md:grid-cols-12 md:items-center">
                 <div className="flex items-start gap-4 md:col-span-5">
                   <span
                     className={cn(

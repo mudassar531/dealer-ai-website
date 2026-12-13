@@ -9,7 +9,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deploye
 | Route | What it is |
 | --- | --- |
 | `/` | Home: live “night shift” call console, where-deals-leak section, auto-advancing product tabs, replace-your-stack table, 14-day trial timeline, trial window sticker, ROI calculator, reviews, FAQ, trial form |
-| `/solutions/[slug]` | Six solution pages: AI Voice Agent, AI Chat & SMS, Dealer CRM & Integrations, Lead Generation & Ads, Service Department AI, Reviews & Reputation |
+| `/solutions/[slug]` | Six solution pages: AI Voice Agent, AI Chat & SMS, Dealer CRM & Integrations, Meta & Google Ads (with the sample ad video), Service Department AI, Reviews & Reputation |
 | `/demo` | Interactive chat demo, voice-call demo (CRM record fills in as the call plays) and ROI calculator |
 | `/pricing` | 14-day free trial (2 dedicated engineers), plans with pricing “coming soon”, add-ons |
 | `/about`, `/contact` | Company story and the “Start free trial” form |
@@ -57,3 +57,14 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint
 ```
+
+## The sample ad video
+
+`public/media/rooftopiq-ad.mp4` (10 s, 720×1280, H.264) is rendered from `tools/ad-video/scene.html`, an animated scene whose timeline is driven by `render(t)`. To change the copy or timing and re-render:
+
+```bash
+node tools/ad-video/render.js            # writes public/media/rooftopiq-ad.mp4 + poster
+node tools/ad-video/render.js --stills 1,4.5,6.9,9.7 --out /tmp/stills   # quick previews
+```
+
+Requires Playwright (Chromium) and `ffmpeg`.

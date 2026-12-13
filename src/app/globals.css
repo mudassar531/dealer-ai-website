@@ -106,6 +106,40 @@
   }
 }
 
+/* Hover "pop": cards lift toward the visitor. Rows get a lighter version. */
+@layer components {
+  .pop {
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.2s;
+  }
+  .pop:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 28px 50px -24px rgb(7 18 36 / 0.38);
+  }
+  .pop-sm {
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pop-sm:hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .pop-row {
+    transition: background-color 0.2s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pop-row:hover {
+    background-color: rgb(12 27 51 / 0.03);
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: reduce), (hover: none) {
+    .pop:hover,
+    .pop-sm:hover,
+    .pop-row:hover {
+      transform: none;
+    }
+  }
+}
+
 /* Painted parking-lot line used as a section divider and on the trial "road" */
 @utility lot-line {
   background-image: linear-gradient(to right, currentColor 55%, transparent 0);

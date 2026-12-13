@@ -6,6 +6,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Credentials } from "@/components/ads/Credentials";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="We help dealerships answer every customer, every time"
-        subtitle="RooftopIQ is a team of automation engineers and AI builders focused on one industry: automotive retail. We build and manage the AI agents, CRMs and integrations that turn shopper interest into showroom visits."
+        subtitle="RooftopIQ brings 5 years in the automotive industry and 10 years of software development for clients worldwide to one job: turning shopper interest into showroom visits, with AI agents, CRMs, integrations and Meta and Google ads."
       />
 
       <section className="bg-white py-20 sm:py-28">
@@ -77,7 +78,7 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {principles.map((p) => (
-              <div key={p.title} className="rounded-2xl bg-paper p-6">
+              <div key={p.title} className="pop rounded-2xl bg-paper p-6">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-brand-400">
                   <Icon name={p.icon} className="h-5 w-5" />
                 </span>
@@ -89,12 +90,23 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <section className="bg-navy-900 py-20 text-white sm:py-24">
+        <Container>
+          <SectionHeading
+            tone="dark"
+            title="The experience behind RooftopIQ"
+            subtitle="We know how a store runs and how good software gets built. We've also planned and sold large Meta and Google ad campaigns, so we run your ads with the same care as your phones."
+          />
+          <Credentials tone="dark" className="mt-10" />
+        </Container>
+      </section>
+
       <section className="bg-paper py-20 sm:py-28">
         <Container>
           <SectionHeading title="Built for every kind of dealership" />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {whoWeServe.map((w) => (
-              <div key={w.title} className="border-t-2 border-navy-900 pt-6">
+              <div key={w.title} className="pop -mx-4 rounded-xl border-t-2 border-navy-900 px-4 pt-6 pb-4 hover:bg-white">
                 <w.icon className="h-8 w-8 text-navy-700" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg font-bold text-navy-900">{w.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.body}</p>

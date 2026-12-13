@@ -35,7 +35,7 @@ export function Testimonials({ className }: { className?: string }) {
         <div className="mt-14 columns-1 gap-5 md:columns-2 lg:columns-3">
           {items.map((t, i) => (
             <Reveal key={`${t.name}-${i}`} delay={(i % 3) * 0.08} className="mb-5 break-inside-avoid">
-              <figure className="rounded-2xl bg-paper p-6">
+              <figure className="pop rounded-2xl bg-paper p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
                     {Array.from({ length: 5 }).map((_, s) => (

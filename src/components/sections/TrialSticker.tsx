@@ -63,7 +63,7 @@ export function TrialSticker({ className }: { className?: string }) {
         <p className="mt-6 font-display text-sm font-semibold text-slate-500">Your engineering team, one-on-one</p>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           {engineers.map((en) => (
-            <div key={en.title} className="rounded-xl bg-paper p-3.5">
+            <div key={en.title} className="pop rounded-xl bg-paper p-3.5">
               <en.icon className="h-5 w-5 text-navy-700" />
               <p className="mt-2 text-[14.5px] font-semibold">{en.title}</p>
               <p className="mt-1 text-[13.5px] leading-snug text-slate-600">{en.body}</p>

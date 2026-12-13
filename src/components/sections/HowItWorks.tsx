@@ -39,12 +39,12 @@ export function HowItWorks({ title = "Your first 14 days" }: { title?: string })
             {steps.map((s, i) => {
               const on = reached(i);
               return (
-                <li key={s.title} className="relative flex gap-5 lg:block lg:text-center">
+                <li key={s.title} className="group relative flex gap-5 lg:block lg:text-center">
                   <motion.span
                     animate={{ scale: on ? 1 : 0.9 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
                     className={cn(
-                      "relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-2xl ring-4 ring-white transition-colors duration-300 lg:mx-auto",
+                      "relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-2xl ring-4 ring-white transition-[background-color,box-shadow] duration-300 group-hover:shadow-[0_0_0_6px_rgb(16_185_129/0.25)] lg:mx-auto",
                       on ? "bg-brand-500 text-navy-950" : "bg-paper text-navy-700",
                     )}
                   >

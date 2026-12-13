@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RooftopIQ 10s ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Figtree:wght@500;600;700&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 720px; height: 1280px; overflow: hidden; background: #071224; }
+  body { font-family: Figtree, sans-serif; color: #fff; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  #world { position: absolute; inset: 0; transform-origin: 50% 70%; }
+  .abs { position: absolute; }
+  .display { font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96; letter-spacing: -0.03em; }
+
+  /* Reel chrome */
+  #topbar { left: 28px; right: 28px; top: 34px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 22px; }
+  #topbar .av { width: 48px; height: 48px; border-radius: 50%; background: #10b981; color: #071224; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+  #topbar .sp { font-size: 17px; font-weight: 500; opacity: .75; }
+  #cta { left: 28px; right: 28px; bottom: 44px; height: 78px; border-radius: 18px; background: #10b981; color: #071224; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; font-weight: 700; font-size: 26px; box-shadow: 0 20px 40px -12px rgba(0,0,0,.5); }
+  #caption { left: 28px; right: 120px; bottom: 140px; font-size: 22px; line-height: 1.35; font-weight: 500; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  #rail { right: 26px; bottom: 150px; display: flex; flex-direction: column; gap: 26px; align-items: center; }
+  #rail svg { width: 44px; height: 44px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+
+  /* Story text */
+  .beat { left: 40px; right: 40px; top: 150px; }
+  .beat h1 { font-size: 86px; line-height: .98; font-weight: 800; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+  .beat p { margin-top: 14px; font-size: 30px; font-weight: 600; opacity: .92; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+
+  #price { width: 210px; padding: 14px 18px 16px; background: #ffd23f; color: #071224; border-radius: 14px; box-shadow: 0 16px 30px -10px rgba(0,0,0,.6); transform-origin: 50% 0; }
+  #price small { display: block; font-weight: 700; font-size: 16px; opacity: .7; }
+  #price b { font-family: "Bricolage Grotesque", sans-serif; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
+  #price:before { content: ""; position: absolute; top: -26px; left: 50%; width: 2px; height: 26px; background: rgba(255,255,255,.7); }
+
+  #notif { left: 34px; right: 34px; top: 0; padding: 22px 24px; border-radius: 26px; background: rgba(255,255,255,.96); color: #0c1b33; display: flex; gap: 18px; align-items: center; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+  #notif .ic { width: 64px; height: 64px; border-radius: 16px; background: #0c1b33; display: grid; place-items: center; flex-shrink: 0; }
+  #notif .t { font-size: 17px; font-weight: 600; color: #64748b; display: flex; justify-content: space-between; }
+  #notif .h { margin-top: 4px; font-size: 27px; font-weight: 700; }
+  #notif .s { margin-top: 2px; font-size: 21px; color: #334155; }
+
+  #stamp { left: 50%; top: 830px; width: 420px; margin-left: -210px; text-align: center; border: 10px solid #ffd23f; border-radius: 22px; color: #ffd23f; font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "wdth" 78; font-weight: 800; font-size: 150px; line-height: 1; padding: 6px 0 14px; letter-spacing: .06em; text-shadow: 0 6px 24px rgba(0,0,0,.4); box-shadow: inset 0 0 0 4px rgba(7,18,36,.25), 0 20px 50px -10px rgba(0,0,0,.6); background: rgba(7,18,36,.35); }
+
+  #end { inset: 0; background: #0c1b33; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 60px; }
+  #end .logo { display: flex; align-items: center; gap: 18px; }
+  #end .word { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.03em; }
+  #end h2 { margin-top: 54px; font-family: "Bricolage Grotesque", sans-serif; font-size: 62px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; }
+  #end p { margin-top: 24px; font-size: 27px; color: #a7f3d0; font-weight: 600; }
+  #end .pill { margin-top: 46px; padding: 18px 34px; border-radius: 999px; background: #10b981; color: #071224; font-weight: 700; font-size: 26px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <svg class="abs" width="720" height="1280" viewBox="0 0 720 1280" style="left:0;top:0">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0c1b33" />
+          <stop offset=".42" stop-color="#2b2a5e" />
+          <stop offset=".6" stop-color="#9d3d6a" />
+          <stop offset=".7" stop-color="#f08a4b" />
+        </linearGradient>
+        <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff4c2" />
+          <stop offset=".35" stop-color="#ffd27a" stop-opacity=".95" />
+          <stop offset="1" stop-color="#f08a4b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#243045" />
+          <stop offset="1" stop-color="#0b1226" />
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe7a3" stop-opacity=".95" />
+          <stop offset="1" stop-color="#f6b25a" stop-opacity=".75" />
+        </linearGradient>
+        <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff3c4" stop-opacity=".9" />
+          <stop offset="1" stop-color="#fff3c4" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="720" height="1280" fill="url(#sky)" />
+      <!-- stars -->
+      <g fill="#fff" opacity=".7">
+        <circle cx="80" cy="120" r="1.6" /><circle cx="210" cy="70" r="1.2" /><circle cx="330" cy="160" r="1.4" />
+        <circle cx="470" cy="95" r="1.1" /><circle cx="600" cy="140" r="1.6" /><circle cx="660" cy="60" r="1.2" />
+        <circle cx="140" cy="250" r="1" /><circle cx="560" cy="240" r="1" />
+      </g>
+      <circle id="sunDisc" cx="520" cy="770" r="230" fill="url(#sun)" />
+      <!-- distant hills -->
+      <path d="M0 840 Q160 790 300 820 T560 800 T720 815 V900 H0Z" fill="#3a2350" opacity=".85" />
+      <!-- showroom: roof is the RooftopIQ chevron -->
+      <g id="showroom">
+        <path d="M70 700 L360 560 L650 700 Z" fill="#13284a" />
+        <path d="M70 700 L360 560 L650 700" fill="none" stroke="#10b981" stroke-width="7" stroke-linejoin="round" />
+        <rect x="90" y="700" width="540" height="180" fill="#13284a" />
+        <g fill="url(#glass)">
+          <rect x="112" y="724" width="112" height="132" rx="4" />
+          <rect x="238" y="724" width="112" height="132" rx="4" />
+          <rect x="370" y="724" width="112" height="132" rx="4" />
+          <rect x="496" y="724" width="112" height="132" rx="4" />
+        </g>
+        <g stroke="#13284a" stroke-width="5"><path d="M168 724V856M294 724V856M426 724V856M552 724V856" /></g>
+        <text x="360" y="684" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="34" fill="#6ee7b7" letter-spacing="4">SAMPLE MOTORS</text>
+      </g>
+      <!-- lamp posts -->
+      <g id="lamps">
+        <circle cx="40" cy="640" r="70" fill="url(#lamp)" />
+        <circle cx="680" cy="640" r="70" fill="url(#lamp)" />
+        <rect x="36" y="640" width="8" height="300" fill="#0b1226" />
+        <rect x="676" y="640" width="8" height="300" fill="#0b1226" />
+        <rect x="22" y="630" width="36" height="12" rx="6" fill="#fff3c4" />
+        <rect x="662" y="630" width="36" height="12" rx="6" fill="#fff3c4" />
+      </g>
+      <!-- ground and painted lot lines -->
+      <rect x="0" y="880" width="720" height="400" fill="url(#ground)" />
+      <g stroke="#e2e8f0" stroke-opacity=".55" stroke-width="6" stroke-linecap="round">
+        <path d="M60 900 L-80 1280" /><path d="M230 900 L170 1280" /><path d="M490 900 L550 1280" /><path d="M660 900 L800 1280" />
+      </g>
+      <!-- bunting -->
+      <path d="M40 655 Q360 760 680 655" fill="none" stroke="#e2e8f0" stroke-opacity=".6" stroke-width="2" />
+      <g id="flags"></g>
+    </svg>
+
+    <!-- the car -->
+    <div id="car" class="abs" style="left:0;top:792px;width:600px;height:240px">
+      <svg width="600" height="240" viewBox="0 0 600 240">
+        <defs>
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff5a5a" />
+            <stop offset=".45" stop-color="#d81f2a" />
+            <stop offset="1" stop-color="#7a0d14" />
+          </linearGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9fb4d8" />
+            <stop offset=".55" stop-color="#1c2b4a" />
+            <stop offset="1" stop-color="#0b1226" />
+          </linearGradient>
+          <radialGradient id="rim" cx=".4" cy=".35" r=".7">
+            <stop offset="0" stop-color="#f8fafc" />
+            <stop offset="1" stop-color="#7c8799" />
+          </radialGradient>
+          <radialGradient id="beam" cx="0" cy=".5" r="1">
+            <stop offset="0" stop-color="#fff7d6" stop-opacity=".85" />
+            <stop offset="1" stop-color="#fff7d6" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="300" cy="208" rx="285" ry="20" fill="#000" opacity=".45" />
+        <path id="beamPath" d="M560 128 L600 96 L600 176 Z" fill="url(#beam)" opacity="0" />
+        <path d="M36 178 L34 128 Q36 104 64 98 L118 92 L150 54 Q156 46 170 46 L380 46 Q396 46 408 56 L458 98 L540 108 Q566 112 570 132 L572 168 Q572 182 556 182 L52 182 Q36 182 36 178Z" fill="url(#paint)" />
+        <path d="M44 132 L566 132" stroke="#ffffff" stroke-opacity=".28" stroke-width="3" />
+        <path d="M132 94 L160 58 Q164 54 172 54 L268 54 L268 94Z" fill="url(#win)" />
+        <path d="M278 54 L376 54 Q388 54 396 62 L440 96 L278 96Z" fill="url(#win)" />
+        <path d="M190 58 L170 92" stroke="#fff" stroke-opacity=".35" stroke-width="6" />
+        <path d="M330 58 L306 94" stroke="#fff" stroke-opacity=".3" stroke-width="7" />
+        <path d="M272 100 V178 M412 104 V176" stroke="#5c0a10" stroke-opacity=".55" stroke-width="2" />
+        <rect x="236" y="112" width="26" height="6" rx="3" fill="#fff" opacity=".55" />
+        <rect x="376" y="114" width="26" height="6" rx="3" fill="#fff" opacity=".55" />
+        <rect id="headlight" x="544" y="118" width="22" height="12" rx="6" fill="#fff3c4" />
+        <rect x="36" y="112" width="12" height="20" rx="4" fill="#ff8a8a" />
+        <g fill="#0b1226">
+          <circle cx="150" cy="182" r="46" />
+          <circle cx="460" cy="182" r="46" />
+        </g>
+        <g id="wheelA" transform="translate(150 182)">
+          <circle r="38" fill="#111827" /><circle r="25" fill="url(#rim)" />
+          <g stroke="#4b5563" stroke-width="5" stroke-linecap="round" class="spokes">
+            <path d="M0 -6 V-22" /><path d="M0 -6 V-22" transform="rotate(72)" /><path d="M0 -6 V-22" transform="rotate(144)" /><path d="M0 -6 V-22" transform="rotate(216)" /><path d="M0 -6 V-22" transform="rotate(288)" />
+          </g>
+          <circle r="6" fill="#374151" />
+        </g>
+        <g id="wheelB" transform="translate(460 182)">
+          <circle r="38" fill="#111827" /><circle r="25" fill="url(#rim)" />
+          <g stroke="#4b5563" stroke-width="5" stroke-linecap="round" class="spokes">
+            <path d="M0 -6 V-22" /><path d="M0 -6 V-22" transform="rotate(72)" /><path d="M0 -6 V-22" transform="rotate(144)" /><path d="M0 -6 V-22" transform="rotate(216)" /><path d="M0 -6 V-22" transform="rotate(288)" />
+          </g>
+          <circle r="6" fill="#374151" />
+        </g>
+      </svg>
+      <div id="price" class="abs" style="left:300px;top:-58px"><small>Just arrived, 18k miles</small><b>$34,990</b></div>
+    </div>
+
+    <svg id="confetti" class="abs" width="720" height="1280" viewBox="0 0 720 1280" style="left:0;top:0"></svg>
+  </div>
+
+  <!-- Reel chrome -->
+  <div id="topbar" class="abs"><div class="av">SM</div><div>Sample Motors<div class="sp">Sponsored</div></div></div>
+  <div id="rail" class="abs">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6.3 5.5 5.5 0 0 1 21.5 12C19 16.6 12 21 12 21Z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m22 3-9.5 9.5M22 3l-6 18-3.5-8.5L4 9Z"/></svg>
+  </div>
+  <div id="caption" class="abs">Midnight shoppers welcome. Book a test drive in 60 seconds, any hour.</div>
+  <div id="cta" class="abs"><span>Book a test drive</span><span>›</span></div>
+
+  <!-- Story beats -->
+  <div id="beat1" class="beat abs"><h1 class="display">Just arrived.</h1><p>2024 SUV, one owner, 18,000 miles</p></div>
+  <div id="beat2" class="beat abs" style="top:300px"><h1 class="display" style="font-size:72px">Booked at 9:42 PM.</h1><p>While the showroom was closed.</p></div>
+  <div id="notif" class="abs">
+    <div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M11 25 24 13.5 37 25" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 23.5c.7 3.6 1.9 4.8 5.5 5.5-3.6.7-4.8 1.9-5.5 5.5-.7-3.6-1.9-4.8-5.5-5.5 3.6-.7 4.8-1.9 5.5-5.5Z" fill="#10b981"/></svg></div>
+    <div style="flex:1"><div class="t"><span>RooftopIQ</span><span>now</span></div><div class="h">Test drive booked by AI</div><div class="s">Jordan P., Saturday 10:30 AM</div></div>
+  </div>
+  <div id="beat3" class="beat abs" style="top:300px"><h1 class="display">Sold.</h1><p>From ad to keys, on autopilot.</p></div>
+  <div id="stamp" class="abs">SOLD</div>
+
+  <!-- End card -->
+  <div id="end" class="abs">
+    <div class="logo">
+      <svg width="96" height="96" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#10b981"/><path id="endRoof" d="M11 25 24 13.5 37 25" fill="none" stroke="#06281d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/><path id="endSpark" d="M24 23.5c.7 3.6 1.9 4.8 5.5 5.5-3.6.7-4.8 1.9-5.5 5.5-.7-3.6-1.9-4.8-5.5-5.5 3.6-.7 4.8-1.9 5.5-5.5Z" fill="#fff" style="transform-origin:24px 29px"/></svg>
+      <span class="word">Rooftop<span style="color:#34d399">IQ</span></span>
+    </div>
+    <h2 id="endH">Ads that sell the cars on your lot.</h2>
+    <p id="endP">Meta ads, Google ads and AI video for dealerships</p>
+    <div id="endPill" class="pill">Start a 14-day free trial</div>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const lerp = (a, b, x) => a + (b - a) * x;
+  /** fade/rise in over [a, a+d], out over [b, b+d] */
+  const inOut = (t, a, b, d = 0.35) => Math.min(easeOut(prog(t, a, a + d)), 1 - easeInOut(prog(t, b, b + d)));
+
+  // bunting flags along the string
+  const flags = $("flags");
+  const flagEls = [];
+  for (let i = 1; i < 14; i++) {
+    const u = i / 14;
+    const x = lerp(40, 680, u);
+    const y = 655 + 4 * 105 * u * (1 - u);
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    g.setAttribute("d", "M-12 0 L12 0 L0 26 Z");
+    g.setAttribute("fill", i % 2 ? "#10b981" : "#ffd23f");
+    g.dataset.x = x; g.dataset.y = y;
+    flags.appendChild(g); flagEls.push(g);
+  }
+
+  // confetti: deterministic pseudo-random
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const conf = $("confetti");
+  const bits = [];
+  const colors = ["#10b981", "#ffd23f", "#ffffff", "#34d399", "#fb7185"];
+  for (let i = 0; i < 70; i++) {
+    const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    r.setAttribute("width", 10 + rnd() * 8); r.setAttribute("height", 6 + rnd() * 6); r.setAttribute("rx", 2);
+    r.setAttribute("fill", colors[i % colors.length]);
+    conf.appendChild(r);
+    const ang = -Math.PI / 2 + (rnd() - 0.5) * 2.4;
+    const sp = 520 + rnd() * 720;
+    bits.push({ el: r, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, spin: (rnd() - 0.5) * 900 });
+  }
+
+  const CAR_STOP = 60, CAR_START = -760;
+
+  window.render = (t) => {
+    // Slow push-in on the whole scene
+    const zoom = lerp(1, 1.07, easeInOut(prog(t, 0, 8.4)));
+    let shakeX = 0, shakeY = 0;
+    if (t > 6.5 && t < 6.95) { const k = 1 - prog(t, 6.5, 6.95); shakeX = Math.sin(t * 90) * 10 * k; shakeY = Math.cos(t * 77) * 8 * k; }
+    $("world").style.transform = `translate(${shakeX}px, ${shakeY}px) scale(${zoom})`;
+
+    $("sunDisc").setAttribute("cy", lerp(760, 800, prog(t, 0, 10)));
+
+    flagEls.forEach((f, i) => {
+      const a = Math.sin(t * 3.2 + i * 0.9) * 9;
+      f.setAttribute("transform", `translate(${f.dataset.x} ${f.dataset.y}) rotate(${a})`);
+    });
+
+    // Car drives in, settles on its suspension
+    const d = easeOut(prog(t, 0.05, 1.7));
+    const carX = lerp(CAR_START, CAR_STOP, d);
+    const settle = t > 1.7 ? Math.sin((t - 1.7) * 14) * 5 * Math.exp(-(t - 1.7) * 5) : 0;
+    $("car").style.transform = `translate(${carX}px, ${settle}px)`;
+    const rot = ((carX - CAR_START) / 38) * (180 / Math.PI);
+    $("wheelA").querySelector(".spokes").setAttribute("transform", `rotate(${rot})`);
+    $("wheelB").querySelector(".spokes").setAttribute("transform", `rotate(${rot})`);
+    $("beamPath").setAttribute("opacity", 0.55 + 0.25 * Math.sin(t * 2));
+
+    // Price tag hangs from the mirror
+    const p = prog(t, 1.75, 2.25);
+    const swing = t > 2.25 ? Math.sin((t - 2.25) * 6) * 6 * Math.exp(-(t - 2.25) * 1.6) : 0;
+    $("price").style.opacity = Math.min(p * 3, 1 - prog(t, 6.15, 6.35));
+    $("price").style.transform = `scale(${back(p) || 0.001}) rotate(${swing}deg)`;
+
+    // Beat 1
+    const b1 = inOut(t, 0.35, 2.85);
+    $("beat1").style.opacity = b1; $("beat1").style.transform = `translateY(${(1 - b1) * 30}px)`;
+
+    // Notification + beat 2
+    const n = easeOut(prog(t, 3.1, 3.5)) - easeInOut(prog(t, 5.8, 6.1));
+    $("notif").style.transform = `translateY(${lerp(-220, 120, n)}px) scale(${lerp(0.94, 1, n)})`;
+    $("notif").style.opacity = clamp(n * 2);
+    const b2 = inOut(t, 3.45, 5.8);
+    $("beat2").style.opacity = b2; $("beat2").style.transform = `translateY(${(1 - b2) * 30}px)`;
+
+    // SOLD stamp + confetti + beat 3
+    const s = prog(t, 6.2, 6.5);
+    $("stamp").style.opacity = t < 6.2 ? 0 : Math.min(1, s * 2) * (1 - prog(t, 8.3, 8.45));
+    $("stamp").style.transform = `scale(${lerp(3.2, 1, back(s))}) rotate(${lerp(-22, -9, easeOut(s))}deg)`;
+    const ct = t - 6.5;
+    bits.forEach((b) => {
+      if (ct <= 0 || t > 8.4) { b.el.setAttribute("opacity", 0); return; }
+      const x = 360 + b.vx * ct;
+      const y = 880 + b.vy * ct + 0.5 * 1500 * ct * ct;
+      b.el.setAttribute("opacity", 1 - prog(t, 7.6, 8.3));
+      b.el.setAttribute("transform", `translate(${x} ${y}) rotate(${b.spin * ct})`);
+    });
+    const b3 = inOut(t, 6.6, 8.2);
+    $("beat3").style.opacity = b3; $("beat3").style.transform = `translateY(${(1 - b3) * 30}px)`;
+
+    // Reel chrome fades for the end card
+    const chrome = 1 - prog(t, 8.3, 8.6);
+    ["topbar", "rail", "caption", "cta"].forEach((id) => ($(id).style.opacity = chrome));
+
+    // End card wipes up, logo draws itself
+    const e = easeInOut(prog(t, 8.35, 8.8));
+    $("end").style.transform = `translateY(${(1 - e) * 100}%)`;
+    $("endRoof").setAttribute("stroke-dashoffset", 40 * (1 - easeOut(prog(t, 8.7, 9.15))));
+    const sp = prog(t, 9.0, 9.3);
+    $("endSpark").style.transform = `scale(${back(sp) || 0.001}) rotate(${(1 - sp) * 90}deg)`;
+    [["endH", 9.1], ["endP", 9.25], ["endPill", 9.4]].forEach(([id, a]) => {
+      const k = easeOut(prog(t, a, a + 0.35));
+      $(id).style.opacity = k; $(id).style.transform = `translateY(${(1 - k) * 24}px)`;
+    });
+  };
+  render(0);
+</script>
+</body>
+</html>
