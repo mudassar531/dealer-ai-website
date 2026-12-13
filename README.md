@@ -14,6 +14,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deploye
 | `/pricing` | Packages and add-ons |
 | `/about`, `/contact` | Company story and the "Book a demo" form |
 | `/privacy`, `/terms` | Legal pages |
+| `/admin` | Password-protected **lead inbox**: read, search, export (CSV) and delete demo requests |
 
 ## Editing content (no coding needed)
 
@@ -38,6 +39,10 @@ The "Book a demo" form posts to `/api/lead`, which delivers each lead to **every
 1. **Vercel Blob (private)**: connect a Blob store under Vercel → Storage. Leads are saved as JSON files under `leads/YYYY-MM-DD/` and can be browsed in the Vercel dashboard.
 2. **Webhook**: set `LEAD_WEBHOOK_URL` to a HighLevel inbound webhook, Zapier, Make, n8n or Slack URL.
 3. **Email**: set `RESEND_API_KEY` and `LEAD_NOTIFY_EMAIL` (optional `LEAD_FROM_EMAIL`).
+
+### Lead inbox
+
+Open `/admin` on the live site and sign in with the `ADMIN_PASSWORD` environment variable. To change the password, edit that variable in Vercel → Project → Settings → Environment Variables and redeploy; changing it signs everyone out.
 
 If no destination is configured, the form tells the visitor to contact you by email or WhatsApp instead, so leads are never silently lost.
 

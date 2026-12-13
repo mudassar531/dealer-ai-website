@@ -1,4 +1,5 @@
 import { put } from "@vercel/blob";
+import { LEADS_PREFIX, type Lead } from "@/lib/leads";
 
 /**
  * Receives "Book a demo" / contact form submissions.
@@ -19,20 +20,6 @@ const INTERESTS = new Set([
   "Service department AI",
   "Reviews & reputation",
 ]);
-
-type Lead = {
-  id: string;
-  receivedAt: string;
-  name: string;
-  email: string;
-  phone: string;
-  dealership: string;
-  role: string;
-  rooftops: string;
-  interests: string[];
-  message: string;
-  source: string;
-};
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -81,7 +68,7 @@ export async function POST(request: Request) {
     const day = lead.receivedAt.slice(0, 10);
     const slug = lead.dealership.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 40) || "lead";
     tasks.push(
-      put(`leads/${day}/${lead.receivedAt.slice(11, 19).replace(/:/g, "")}-${slug}-${lead.id.slice(0, 8)}.json`, JSON.stringify(lead, null, 2), {
+      put(`${LEADS_PREFIX}${day}/${lead.receivedAt.slice(11, 19).replace(/:/g, "")}-${slug}-${lead.id.slice(0, 8)}.json`, JSON.stringify(lead, null, 2), {
         access: "private",
         contentType: "application/json",
         addRandomSuffix: false,

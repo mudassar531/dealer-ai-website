@@ -1,8 +1,13 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Section";
 
 export default function NotFound() {
   return (
+    <>
+    <Header />
+    <main id="main" className="flex-1">
     <section className="relative overflow-hidden bg-navy-950 py-32 text-center text-white">
       <div className="absolute inset-0 bg-grid mask-fade-y" aria-hidden="true" />
       <Container className="relative">
@@ -19,5 +24,8 @@ export default function NotFound() {
         </div>
       </Container>
     </section>
+    </main>
+    <Footer />
+    </>
   );
 }
