@@ -1,0 +1,53 @@
+# Dealership AI website
+
+Marketing website for an agency that sells **AI voice agents, AI chat & SMS, custom dealer CRMs, lead generation and service-department automation** to US car dealerships.
+
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deployed on Vercel; every push to `main` redeploys automatically.
+
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Home: hero with live product dashboard, problem section, product tabs, voice-agent spotlight, how it works, ROI calculator, reviews, comparison, responsible-AI section, FAQ, demo form |
+| `/solutions/[slug]` | Six solution pages: AI Voice Agent, AI Chat & SMS, Dealer CRM & Integrations, Lead Generation & Ads, Service Department AI, Reviews & Reputation |
+| `/demo` | Interactive chat demo, voice-call demo (CRM record fills in as the call plays) and ROI calculator |
+| `/pricing` | Packages and add-ons |
+| `/about`, `/contact` | Company story and the "Book a demo" form |
+| `/privacy`, `/terms` | Legal pages |
+
+## Editing content (no coding needed)
+
+| To change… | Edit |
+| --- | --- |
+| Company name, email, WhatsApp, booking link, social links, announcement bar | `src/config/site.ts` |
+| **Client reviews** | `src/data/testimonials.ts` (see below) |
+| Packages, prices and add-ons | `src/data/pricing.ts` |
+| Solution pages (headlines, features, FAQs) | `src/data/solutions.ts` |
+| Home page problem cards, steps, comparison table, integrations, FAQ | `src/data/home.ts` |
+
+Commit and push the change, and Vercel redeploys in about a minute.
+
+### Client reviews
+
+Reviews only appear on the live site when `approved: true`. The reviews section stays hidden until at least one is approved. The file contains draft quotes you can send to clients to edit and approve. Publish only words a real client said or signed off on, with their permission to use their name. The FTC's rule on fake reviews (16 CFR Part 465) applies to business websites.
+
+## Where form submissions go
+
+The "Book a demo" form posts to `/api/lead`, which delivers each lead to **every** destination you configure (Vercel → Project → Settings → Environment Variables; see `.env.example`):
+
+1. **Vercel Blob (private)**: connect a Blob store under Vercel → Storage. Leads are saved as JSON files under `leads/YYYY-MM-DD/` and can be browsed in the Vercel dashboard.
+2. **Webhook**: set `LEAD_WEBHOOK_URL` to a HighLevel inbound webhook, Zapier, Make, n8n or Slack URL.
+3. **Email**: set `RESEND_API_KEY` and `LEAD_NOTIFY_EMAIL` (optional `LEAD_FROM_EMAIL`).
+
+If no destination is configured, the form tells the visitor to contact you by email or WhatsApp instead, so leads are never silently lost.
+
+Spam protection: a hidden honeypot field plus a minimum time on page.
+
+## Local development
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
+```
