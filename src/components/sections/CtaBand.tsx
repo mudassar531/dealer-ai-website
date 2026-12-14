@@ -12,8 +12,8 @@ export async function CtaBand({ id = "get-started" }: { id?: string }) {
   const c = content.contact;
   const whatsappUrl = whatsappLink(content);
   const next = [
-    "An engineer calls you within one business day to book the kickoff",
-    "We mystery-shop your store before the call and show you what we found",
+    "We'll email you to set up your kickoff",
+    "We mystery-shop your store before the kickoff and show you what we found",
     `${engineers} engineers set everything up with you over the first ${days} days`,
     "You see your own appointments and results before deciding anything",
   ];

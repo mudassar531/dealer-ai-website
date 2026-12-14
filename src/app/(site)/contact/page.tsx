@@ -50,7 +50,7 @@ export default async function ContactPage() {
     <>
       <PageHero
         title={`Start your ${trial.days}-day free trial`}
-        subtitle={`Tell us about your store. An engineer will call you within one business day to book your kickoff, and ${trial.engineers} engineers set everything up with you.`}
+        subtitle={`Tell us about your store. We'll email you to set up your kickoff, and ${trial.engineers} engineers will set everything up with you.`}
       />
       <section className="bg-paper py-16 sm:py-24">
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -89,8 +89,8 @@ export default async function ContactPage() {
               <h2 className="text-lg font-bold text-white">What happens next</h2>
               <ol className="mt-4 space-y-4 text-[15px] text-slate-300">
                 {[
-                  "An engineer calls you within one business day to book the kickoff.",
-                  "We mystery-shop your phones, website and chat before that call.",
+                  "We'll email you to set up your kickoff.",
+                  "We mystery-shop your phones, website and chat before the kickoff.",
                   `Your ${trial.engineers} engineers connect your phones, CRM and inventory and train the AI.`,
                   `After ${trial.days} days you see your own results and decide what's next.`,
                 ].map((step, i) => (
