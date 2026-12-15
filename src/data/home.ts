@@ -106,6 +106,43 @@ export const stack: {
   },
 ];
 
+/**
+ * Logos shown beside tool names in the "replace your stack" table. Files live in
+ * public/logos/vendors and are each vendor's own site icon (Zapier's mark is from Simple Icons).
+ * They're trademarks of their owners, shown for comparison only. Tools without a logo get an icon.
+ */
+export const toolLogos: Record<string, string> = {
+  Podium: "podium",
+  Kenect: "kenect",
+  "CarNow ReConnect": "carnow",
+  Gubagoo: "gubagoo",
+  ActivEngage: "activengage",
+  CarNow: "carnow",
+  Impel: "impel",
+  Toma: "toma",
+  "Car Wars": "carwars",
+  CallRevu: "callrevu",
+  Birdeye: "birdeye",
+  Reputation: "reputation",
+  Calendly: "calendly",
+  Mailchimp: "mailchimp",
+  Zapier: "zapier",
+  Xtime: "xtime",
+  myKaarma: "mykaarma",
+  VinSolutions: "vinsolutions",
+  DealerSocket: "dealersocket",
+  CDK: "cdk",
+};
+
+export const toolIcons: Record<string, IconName> = {
+  "CRM campaign tools": "send",
+  "Outsourced BDC": "users",
+  "Answering service": "phone",
+  "Local ad agency": "megaphone",
+  "Video production": "video",
+  Elead: "kanban",
+};
+
 export const integrationGroups: { label: string; items: string[] }[] = [
   {
     label: "Dealer CRMs (ADF/XML & API)",

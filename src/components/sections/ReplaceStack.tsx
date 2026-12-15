@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Check, Plug } from "lucide-react";
 import { LogoMark } from "@/components/layout/Logo";
 import { Container, SectionHeading } from "@/components/ui/Section";
-import { stack } from "@/data/home";
+import { Icon } from "@/components/ui/Icon";
+import { stack, toolIcons, toolLogos } from "@/data/home";
 import { useContent } from "@/components/content/ContentProvider";
 import { cn } from "@/lib/utils";
 
@@ -54,27 +56,32 @@ export function ReplaceStack() {
                 <li key={row.job} className="pop-row grid gap-3 px-5 py-5 sm:px-7 md:grid-cols-12 md:items-center md:gap-6">
                   <p className="font-display text-[17px] font-semibold text-navy-900 md:col-span-3">{row.job}</p>
 
-                  <div className="flex flex-wrap gap-1.5 md:col-span-4">
-                    {row.tools.map((t) => (
-                      <span
-                        key={t}
-                        className={cn(
-                          "relative rounded-md px-2.5 py-1 text-[13.5px] transition-colors duration-500",
-                          handled && !plugs ? "bg-transparent text-slate-500" : "bg-paper text-navy-800",
-                        )}
-                      >
-                        {t}
-                        {!plugs && (
-                          <motion.span
-                            aria-hidden="true"
-                            className="absolute top-1/2 right-1.5 left-1.5 h-[2px] origin-left rounded-full bg-rose-400"
-                            initial={{ scaleX: 0 }}
-                            animate={{ scaleX: handled ? 1 : 0 }}
-                            transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-                          />
-                        )}
-                      </span>
-                    ))}
+                  <div className="flex flex-wrap gap-2 md:col-span-4">
+                    {row.tools.map((t) => {
+                      const logo = toolLogos[t];
+                      const icon = toolIcons[t];
+                      return (
+                        <span
+                          key={t}
+                          className="inline-flex items-center gap-2 rounded-lg bg-paper py-1 pr-3 pl-1 text-[13.5px] font-medium text-navy-800 ring-1 ring-navy-900/[0.06]"
+                        >
+                          {logo ? (
+                            <Image
+                              src={`/logos/vendors/${logo}.png`}
+                              alt=""
+                              width={22}
+                              height={22}
+                              className="h-[22px] w-[22px] shrink-0 rounded-[5px] bg-white object-contain"
+                            />
+                          ) : (
+                            <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[5px] bg-white text-slate-500 ring-1 ring-navy-900/10">
+                              {icon && <Icon name={icon} className="h-3.5 w-3.5" />}
+                            </span>
+                          )}
+                          {t}
+                        </span>
+                      );
+                    })}
                     {handled && !plugs && <span className="sr-only">(replaced)</span>}
                   </div>
 
