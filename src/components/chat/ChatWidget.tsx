@@ -8,6 +8,7 @@ import { LogoMark } from "@/components/layout/Logo";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { useContent } from "@/components/content/ContentProvider";
 import { whatsappLink } from "@/lib/content-schema";
+import { visibleReply } from "@/lib/chat-protocol";
 import { cn } from "@/lib/utils";
 
 type Msg = { role: "user" | "assistant"; text: string };
@@ -126,6 +127,7 @@ export function ChatWidget() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [retryText, setRetryText] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -185,12 +187,14 @@ export function ChatWidget() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: busy ? "auto" : "smooth" });
   }, [messages, busy, open, error]);
 
-  const send = async (raw: string) => {
+  const send = async (raw: string, retry = false) => {
     const text = raw.trim().slice(0, 1500);
     if (!text || busy) return;
     setError(null);
-    setInput("");
-    const history: Msg[] = [...messages, { role: "user", text }];
+    setRetryText(null);
+    if (!retry) setInput("");
+    const base = retry && messages[messages.length - 1]?.role === "user" ? messages.slice(0, -1) : messages;
+    const history: Msg[] = [...base, { role: "user", text }];
     setMessages([...history, { role: "assistant", text: "" }]);
     setBusy(true);
     const ctrl = new AbortController();
@@ -208,17 +212,23 @@ export function ChatWidget() {
       }
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
-      let acc = "";
+      let received = "";
+      let reply = "";
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        acc += decoder.decode(value, { stream: true });
-        setMessages([...history, { role: "assistant", text: acc }]);
+        received += decoder.decode(value, { stream: true });
+        const v = visibleReply(received);
+        if (v.failed) throw new Error("down");
+        // If the server switched models mid-reply, this starts over from an empty bubble.
+        reply = v.text;
+        setMessages([...history, { role: "assistant", text: reply }]);
       }
-      if (!acc.trim()) throw new Error("down");
+      if (!reply.trim()) throw new Error("down");
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
       setMessages(history);
+      setRetryText(text);
       setError(
         (e as Error).message === "rate"
           ? "You're sending messages quickly. Please wait a few minutes and try again."
@@ -422,7 +432,12 @@ export function ChatWidget() {
               {error && (
                 <div className="rounded-xl bg-rose-50 px-3.5 py-3 text-[13.5px] text-rose-800 ring-1 ring-rose-200">
                   {error}
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+                    {retryText && (
+                      <button type="button" onClick={() => send(retryText, true)} className="font-semibold underline">
+                        Try again
+                      </button>
+                    )}
                     {whatsapp && (
                       <a
                         href={whatsapp}

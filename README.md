@@ -34,7 +34,7 @@ Only reviews switched to "Show on website" appear, and the reviews section stays
 
 Every public page has an **Ask our AI** chat in the bottom-right corner (WhatsApp moves to the bottom-left). Visitors describe their store and the assistant explains how RooftopIQ fits around it. For example, it works on top of the CRM and BDC campaigns a store already runs instead of asking them to switch.
 
-- **Model:** Google Gemini Flash-Lite by default (`gemini-flash-lite-latest`, the cheapest text model), streamed through `/api/chat`.
+- **Model:** Google Gemini 3.1 Flash-Lite by default (`gemini-3.1-flash-lite`, cheap and stable), streamed through `/api/chat`. When Google reports the model is busy (503), even mid-reply, it retries on `gemini-flash-lite-latest` and the widget restarts the reply cleanly; if nothing answers, the visitor gets a Try again button and the WhatsApp link.
 - **Setup:** add `GEMINI_API_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. Without the key the widget stays hidden. `GEMINI_MODEL` optionally picks another model.
 - **What it knows:** the system prompt is built in `src/lib/chat-knowledge.ts` from the same data the site shows (solutions, AI agents, integrations, trial, FAQs and plans from /admin), so it stays in step with the website. It's told never to invent prices, customers or results.
 - **Limits:** messages are capped in length, the conversation is trimmed to the last 20 turns, and each visitor IP gets about 30 messages per 10 minutes.
