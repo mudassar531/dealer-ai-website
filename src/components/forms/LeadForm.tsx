@@ -85,7 +85,7 @@ export function LeadForm({ className, compact = false }: { className?: string; c
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
         <h3 className="mt-4 font-display text-2xl font-bold text-navy-900">Your trial request is in</h3>
         <p className="mt-2 text-slate-600">
-          An engineer will call you within one business day to book your kickoff and start your {content.trial.days}-day trial.
+          We&apos;ll email you to set up your kickoff and start your {content.trial.days}-day trial.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {site.bookingUrl && (
