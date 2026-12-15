@@ -8,7 +8,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Motion. Deploye
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home: live “night shift” call console, where-deals-leak section, auto-advancing product tabs, replace-your-stack table, 14-day trial timeline, trial window sticker, ROI calculator, reviews, FAQ, trial form |
+| `/` | Home: live “night shift” call console, vehicle-makes logo marquee, where-deals-leak section, “AI team” agent cards (one per department), auto-advancing product tabs, before/with RooftopIQ comparison table, interactive GM dashboard (sample data), replace-your-stack table, 14-day trial timeline, trial window sticker, ROI calculator, compliance and human hand-off section, reviews, FAQ, trial form |
 | `/solutions/[slug]` | Six solution pages: AI Voice Agent, AI Chat & SMS, Dealer CRM & Integrations, Meta & Google Ads (with the sample ad video), Service Department AI, Reviews & Reputation |
 | `/demo` | Interactive chat demo, voice-call demo (CRM record fills in as the call plays) and ROI calculator |
 | `/pricing` | 14-day free trial (2 dedicated engineers), plans with pricing “coming soon”, add-ons |
@@ -24,7 +24,7 @@ Content is stored as JSON in the private Vercel Blob store (`content/<environmen
 
 Text fields can use `{days}` and `{engineers}`; they're filled in from the trial settings.
 
-Product copy (solution pages, the replace-your-stack table, trial timeline) lives in `src/data/*.ts`; brand name and SEO in `src/config/site.ts`.
+Product copy (solution pages, the replace-your-stack and comparison tables, the AI agents, trial timeline) lives in `src/data/*.ts`; brand name and SEO in `src/config/site.ts`. The vehicle makes in the logo marquee are in `src/data/brands.ts`.
 
 ### Client reviews
 

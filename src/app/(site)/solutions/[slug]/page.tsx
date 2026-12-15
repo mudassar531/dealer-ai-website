@@ -14,6 +14,13 @@ import { getContent } from "@/lib/content";
 import { ctaLabels } from "@/lib/content-schema";
 import { getSolution, solutions } from "@/data/solutions";
 
+/**
+ * Everything on a solution page comes from its slug, so there is no shared App Shell worth
+ * prefetching across links. Let the segment block (each page is still prerendered statically).
+ * See node_modules/next/dist/docs/messages/instant-shell-url-data.md.
+ */
+export const instant = false;
+
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
 }

@@ -1,4 +1,9 @@
 import { Hero } from "@/components/sections/Hero";
+import { MakesMarquee } from "@/components/sections/MakesMarquee";
+import { AiTeam } from "@/components/sections/AiTeam";
+import { Difference } from "@/components/sections/Difference";
+import { GmDashboard } from "@/components/sections/GmDashboard";
+import { TrustSection } from "@/components/sections/TrustSection";
 import { WorksWith } from "@/components/sections/WorksWith";
 import { LeakPoints } from "@/components/sections/LeakPoints";
 import { PlatformTabs } from "@/components/sections/PlatformTabs";
@@ -28,10 +33,14 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <MakesMarquee />
       <WorksWith />
       <LeakPoints />
+      <AiTeam />
       <PlatformTabs />
       <AdsSection />
+      <Difference />
+      <GmDashboard />
       <ReplaceStack />
       <HowItWorks />
       <TrialSection />
@@ -44,6 +53,7 @@ export default async function HomePage() {
           <RoiCalculator className="mt-12" />
         </Container>
       </section>
+      <TrustSection />
       <Testimonials />
       <Faq items={content.faqs} />
       <CtaBand />
