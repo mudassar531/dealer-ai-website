@@ -479,6 +479,7 @@ export function ChatWidget() {
                   maxLength={1500}
                   placeholder="Ask about your CRM, BDC, service drive…"
                   aria-label="Your message"
+                  aria-describedby="chat-privacy-notice"
                   className="field-sizing-content max-h-32 min-h-[24px] flex-1 resize-none bg-transparent py-1 text-[15px] text-navy-900 placeholder:text-slate-400 focus:outline-none"
                 />
                 <button
@@ -490,6 +491,12 @@ export function ChatWidget() {
                   <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
                 </button>
               </div>
+              <p id="chat-privacy-notice" className="mt-2 px-1 text-xs leading-snug text-slate-600">
+                Don&apos;t share customer details, financing information, or passwords.{" "}
+                <Link href="/privacy#ai-website-chat" onClick={() => setOpen(false)} className="font-semibold text-brand-700 underline underline-offset-2">
+                  Privacy
+                </Link>
+              </p>
               <p className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-[11.5px] text-slate-500">
                 <span>AI answers can be wrong. Our team confirms details.</span>
                 <Link href="/contact" onClick={() => setOpen(false)} className="font-semibold text-brand-700 hover:underline">
