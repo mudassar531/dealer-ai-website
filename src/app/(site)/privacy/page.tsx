@@ -34,6 +34,17 @@ export default async function PrivacyPage() {
         </li>
       </ul>
 
+      <h2 id="ai-website-chat">AI website chat</h2>
+      <p>
+        Unlike the scripted demos, the site-wide &ldquo;Ask our AI&rdquo; chat sends your message and recent conversation
+        turns to Google Gemini to generate a reply. Your browser keeps up to 30 recent messages in session storage for
+        the current tab session. Please don&apos;t enter customer details, financing information, or passwords. See the{" "}
+        <a href="https://aistudio.google.com/docs/terms" className="font-semibold text-brand-700 underline">
+          Gemini API terms
+        </a>{" "}
+        for how Google handles chat data.
+      </p>
+
       <h2>How we use it</h2>
       <ul>
         <li>To respond to your request, schedule demos and prepare your missed-lead audit.</li>
@@ -45,7 +56,8 @@ export default async function PrivacyPage() {
       <h2>Service providers</h2>
       <p>
         We use trusted providers to host this website, store form submissions and send notifications (for example,
-        website hosting, secure file storage, email and CRM tools). They process information only on our behalf.
+        website hosting, secure file storage, email and CRM tools). Those providers process that information on our behalf.
+        The AI website chat uses Google Gemini as described above.
       </p>
 
       <h2>Retention and security</h2>
