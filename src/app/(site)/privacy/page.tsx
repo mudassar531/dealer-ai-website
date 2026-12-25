@@ -25,8 +25,9 @@ export default async function PrivacyPage() {
           email, phone number, dealership, role and anything you choose to tell us.
         </li>
         <li>
-          <strong>Usage data</strong>: we use privacy-friendly, cookie-free analytics to understand which pages are
-          visited. This data is aggregated and is not used to identify you.
+          <strong>Usage data</strong>: we use Vercel Analytics, which sets no cookies, and Google Analytics, which does, to
+          understand which pages are visited and whether our ads bring trial requests. What you type into a form is
+          never sent to them, and we do not use this data to identify you.
         </li>
         <li>
           <strong>Demo tools</strong>: the chat demo, voice demo and ROI calculator run in your browser. We do not store

@@ -1,3 +1,4 @@
+import { GoogleTag } from "@/components/analytics/GoogleTag";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -27,6 +28,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <Footer content={content} />
       <WhatsAppFloat content={content} left={aiChat} />
       {aiChat && <ChatWidget />}
+      <GoogleTag />
     </ContentProvider>
   );
 }
