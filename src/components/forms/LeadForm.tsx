@@ -64,6 +64,8 @@ export function LeadForm({ className, compact = false }: { className?: string; c
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok) {
         setStatus("sent");
+        // Google Analytics counts a sent form as a result. Nothing the visitor typed goes with it.
+        (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", { form: "free_trial" });
         form.reset();
         setInterests([]);
         return;
